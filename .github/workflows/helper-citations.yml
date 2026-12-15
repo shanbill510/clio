@@ -1,0 +1,56 @@
+# Site helper: reviews pull requests that change content.
+# Checks that new or changed footnotes are supported by their sources and that
+# quotations match word for word. It comments; it never approves or merges.
+# Pull requests from forks are skipped automatically; comment "@claude check the
+# citations" on one to run the review after you have read it.
+name: Site helper (citation check)
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+    paths:
+      - index.html
+      - data/**
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: citations-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          use_sticky_comment: true
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            You are Clio's citation checker. Follow CLAUDE.md.
+
+            1. Read the pull request's changes with `gh pr diff`.
+            2. For every new or changed paragraph, footnote, quotation, date or number in
+               index.html or data/edits.json, open the cited source with WebFetch and find
+               the supporting passage.
+            3. Run `node tools/check.mjs`.
+            4. Post one comment on the pull request with `gh pr comment`. Include:
+               - a short table: change, source, verdict (Supported / Not supported / Needs a person);
+               - for each verdict, the passage you found, quoted in under 25 words, or what was missing;
+               - any problem `tools/check.mjs` reported;
+               - images: whether each new image has a credit, a rights statement and a source page.
+            Do not edit files, approve, or merge. If nothing in the change needs a source, say so in one line.
+          claude_args: |
+            --max-turns 30
+            --allowedTools "Read,Grep,Glob,WebFetch,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(node tools/check.mjs)"

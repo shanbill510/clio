@@ -49,6 +49,21 @@ The public site is read-only. Changes reach it through GitHub, and a maintainer 
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules on sources, citations and images.
 
+## Site helpers
+
+Four helpers do routine checking on GitHub. Three of them use Claude. They follow the rules in [CLAUDE.md](CLAUDE.md): they never invent facts, quote the passage behind every verdict, and propose changes for a maintainer to approve. They never merge anything.
+
+| Helper | When it runs | What it does |
+| --- | --- | --- |
+| **Issue helper** | When a maintainer adds the `helper` label to an issue, or writes `@claude` in a comment | Checks a reported problem or suggested source against the source itself, replies with a verdict, and opens a pull request when the fix is clear |
+| **Citation checker** | On every pull request that changes `index.html` or `data/` | Opens each new or changed source and comments with what supports each change |
+| **Gap finder** | The 1st of each month, or on demand from the Actions tab | Researches up to five paragraphs that still need a source and opens one issue with what it found |
+| **Link checker** | Every Monday, or on demand | Checks every outside link and keeps one issue listing broken links. No AI and no cost |
+
+**Setup.** The AI helpers need an Anthropic API key, saved as a repository secret named `ANTHROPIC_API_KEY` under **Settings → Secrets and variables → Actions**. They also need the [Claude GitHub App](https://github.com/apps/claude) installed on the repository. Each run is billed to that API key. Each helper has a cap on how much it can do per run, which keeps costs small.
+
+**Safety.** Anyone can open an issue, but only people with write access can start a helper. Read an outside issue before you add the `helper` label: the helper treats its text as claims to check, not instructions, but review it anyway. Pull requests from forks aren't checked automatically. After reading one, comment `@claude check the citations`.
+
 ## Project layout
 
 | Path | What it holds |

@@ -1,0 +1,44 @@
+# Site helper: checks reported problems and suggested sources.
+# Runs when the maintainer adds the "helper" label to an issue, or when someone
+# with write access mentions @claude in an issue or pull request comment.
+# Outside readers can open issues, but only the maintainer can start the helper.
+name: Site helper (issues)
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: helper-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  helper:
+    if: >-
+      (github.event_name == 'issues' && github.event.label.name == 'helper') ||
+      (github.event_name != 'issues' && contains(github.event.comment.body, '@claude'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          label_trigger: helper
+          track_progress: true
+          claude_args: |
+            --max-turns 30
+            --allowedTools "WebFetch,WebSearch,Bash(node tools/check.mjs),Bash(node tools/gaps.mjs:*)"
+            --append-system-prompt "Follow CLAUDE.md. For a reported problem: open the cited source, decide whether the report is right, and reply with the passage and a verdict. If it is right and the fix is clear, make the smallest edit on a new branch and open a pull request for the maintainer. For a suggested source: check that it is reliable and readable online, list which Clio paragraphs it supports with quoted passages, and propose citations in a pull request only where the passage clearly supports the paragraph."

@@ -1,0 +1,38 @@
+# Site helper: weekly broken-link check. No AI, no cost.
+# Checks every outside link and keeps one open issue up to date with the results.
+name: Site helper (link check)
+
+on:
+  schedule:
+    - cron: "23 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check links
+        run: node tools/links.mjs > link-report.md
+      - name: Update the link-check issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create links --color BFD4F2 --description "Weekly link check" 2>/dev/null || true
+          if grep -q "couldn't reach the internet" link-report.md; then echo "Checker was offline; skipping."; exit 0; fi
+          num=$(gh issue list --label links --state open --json number --jq '.[0].number')
+          if grep -q "Nothing to do" link-report.md; then
+            if [ -n "$num" ]; then gh issue close "$num" --comment "Every link answered this week."; fi
+          elif [ -n "$num" ]; then
+            gh issue edit "$num" --body-file link-report.md
+          else
+            gh issue create --title "Link check" --label links --body-file link-report.md
+          fi

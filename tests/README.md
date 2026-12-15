@@ -25,6 +25,7 @@ CLIO_URL=https://your-user.github.io/clio/index.html python3 tests/tstream.py
 | `tset.py` | Settings, tour and Ask Clio, with a stand-in AI |
 | `tdesign.py` | Menu, chips, timeline caption, inline additions, date check |
 | `tasks.py` | A student's paper, presentation and class workflow |
+| `tdeep.py` | Page links opening the reader as the site loads, with a repository set |
 | `tstatic.py` | Public-site behaviour: data file, portraits, GitHub links, Ask Clio copy |
 
 Screenshots go to `tests/out/`, which git ignores.

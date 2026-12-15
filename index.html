@@ -2052,8 +2052,8 @@ document.addEventListener('keydown',e=>{if(e.target.id==='askq'&&e.key==='Enter'
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 render();
 /* ---------- share, cite, present, teach ---------- */
-const SITE_URL=(()=>{try{if(/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent|sandbox/i.test(location.host))return location.origin+location.pathname}catch(e){}return 'https://claude.ai/artifact/3foXPqi2oQgjbtdVtiQPfj'})();
-const linkFor=id=>SITE_URL+'#src-'+id;
+function siteUrl(){try{if(/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent|sandbox/i.test(location.host))return location.origin+location.pathname}catch(e){}return 'https://claude.ai/artifact/3foXPqi2oQgjbtdVtiQPfj'}
+function linkFor(id){return siteUrl()+'#src-'+id}
 const today=()=>new Date();
 const fmtMLA=d=>`${d.getDate()} ${['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'][d.getMonth()]} ${d.getFullYear()}`;
 const fmtLong=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});

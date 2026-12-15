@@ -85,8 +85,9 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--doc);back
 .ovband{background:#0d111d;color:#e9ecf5;position:sticky;top:60px;z-index:10;border-bottom:1px solid #262d44;padding:10px max(4vw,16px) 12px}
 @media(max-width:700px),(max-height:620px){.ovband{position:static}}
 .ov{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:10px;align-items:stretch}
-.ovwar{position:relative;padding:22px 0 0 70px}
-.ticks{position:absolute;left:70px;right:0;top:0;height:100%}
+.ovwar{position:relative;padding:0 0 0 70px}
+.ovplot{position:relative;padding-top:22px}
+.ticks{position:absolute;left:0;right:0;top:0;height:100%}
 .ticks span:last-child{color:transparent}
 .ticks span{position:absolute;top:0;font-size:13px;color:#9aa2bb;transform:translateX(-50%);border-left:1px solid #2e3552;height:100%;padding-left:4px}
 .lane{position:relative;height:36px}
@@ -99,7 +100,7 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--doc);back
 .obox{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;background:#161c2e;color:#e9ecf5;border-color:#2e3552;min-height:84px;padding:8px 12px;font-size:14px}
 .obox span{font-weight:400;font-size:13px;color:#9aa2bb}.obox.on{border-color:#fff}
 @media(max-width:1000px){.ov{grid-template-columns:repeat(4,minmax(0,1fr))}.ovwar{grid-column:1/-1;order:-1}.obox{min-height:52px}}
-@media(max-width:600px){.ov{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ovwar{grid-column:1/-1;padding-left:62px}.ticks{left:62px}.lane i{left:-62px}.obox{min-height:52px}}
+@media(max-width:600px){.ov{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ovwar{grid-column:1/-1;padding-left:62px}.ticks{left:0}.lane i{left:-62px}.obox{min-height:52px}}
 .intro{padding-bottom:22px}
 .intro h1{font-size:clamp(28px,4vw,42px)}
 .save{gap:8px}
@@ -1438,8 +1439,8 @@ function ovHtml(){
   const lane=t=>{const items=N.filter(n=>n.t===t&&Y[n.id]!=null&&Y[n.id]>=lo&&Y[n.id]<hi).sort((a,b)=>Y[a.id]-Y[b.id]);let last=-9,up=0;
     return items.map(n=>{const p=+pc(Y[n.id]);up=p-last<2.2?(up?0:1):0;last=p;return`<button class="od${st(n.id)}" data-jump="${n.id}" style="left:${p}%;top:${up?2:16}px;--c:${TYPES[t][2]}" title="${esc(n.d+' · '+n.n)}" aria-label="${esc(n.n+', '+n.d)}"></button>`}).join('')};
   const box=(g,label)=>{const items=N.filter(n=>Y[n.id]!=null&&grp(n)===g).sort((a,b)=>Y[a.id]-Y[b.id]);const k=items.filter(n=>(R&&R.has(n.id))||(H&&H.has(n.id))).length;return`<button class="obox${k?' on':''}" data-jump="${items[0].id}"><b>${label}</b><span>${items.length} entries${k?' · '+k+' linked':''}</span></button>`};
-  return `${box('Roots','Roots')}<div class="ovwar"><div class="ticks">${[1861,1862,1863,1864,1865,1866].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div>
-<div class="lane"><i>Events</i>${lane('evt')}</div><div class="lane"><i>Sources</i>${lane('doc')}</div><p class="ovcap" id="ovcap" aria-live="polite">${sel&&byId[sel]?`Following <b>${esc(byId[sel].n)}</b>`:'Point at a dot to see what it is. Click to jump to it.'}</p></div>${box('Recon','Reconstruction')}${box('Memory','Memory')}${box('Hist','Historians')}`;
+  return `${box('Roots','Roots')}<div class="ovwar"><div class="ovplot"><div class="ticks">${[1861,1862,1863,1864,1865,1866].map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div>
+<div class="lane"><i>Events</i>${lane('evt')}</div><div class="lane"><i>Sources</i>${lane('doc')}</div></div><p class="ovcap" id="ovcap" aria-live="polite">${sel&&byId[sel]?`Following <b>${esc(byId[sel].n)}</b>`:'Point at a dot to see what it is. Click to jump to it.'}</p></div>${box('Recon','Reconstruction')}${box('Memory','Memory')}${box('Hist','Historians')}`;
 }
 function viewTimeline(){
     return `<section class="band intro"><div class="wrap">

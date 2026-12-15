@@ -1,0 +1,19 @@
+name: Report a problem
+description: Something in Clio is wrong, missing a source, or unclear.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: What's wrong?
+      description: Include the page link (the reader's Copy link button gives it), the sentence, and what it should say.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Which source shows it?
+      description: A link or full citation. Quote the passage that supports the fix.
+    validations:
+      required: true

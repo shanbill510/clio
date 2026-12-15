@@ -1,0 +1,313 @@
+[
+ {
+  "_id": "portrait-ajohnson",
+  "kind": "portrait",
+  "key": "ajohnson",
+  "file": "img/portraits/ajohnson.jpg",
+  "credit": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+  "rights": "No known restrictions",
+  "src": "https://www.loc.gov/pictures/item/96524285/"
+ },
+ {
+  "_id": "portrait-ballou",
+  "kind": "portrait",
+  "key": "ballou",
+  "file": "img/portraits/ballou.jpg",
+  "credit": "Library of Congress",
+  "rights": "No known restrictions",
+  "src": "https://www.loc.gov/pictures/item/94504430/"
+ },
+ {
+  "_id": "portrait-barton",
+  "kind": "portrait",
+  "key": "barton",
+  "file": "img/portraits/barton.jpg",
+  "credit": "National Portrait Gallery, Smithsonian Institution",
+  "rights": "No known restrictions",
+  "src": "https://npg.si.edu/object/npg_NPG.2013.2?destination=node/63231%3Fedan_local%3D1%26edan_q%3DClara%252BBarton%26edan_fq%255B0%255D%3Dmedia_usage%253ACC0"
+ },
+ {
+  "_id": "portrait-brown",
+  "kind": "portrait",
+  "key": "brown",
+  "file": "img/portraits/brown.jpg",
+  "credit": "National Portrait Gallery, Smithsonian Institution",
+  "rights": "No known restrictions",
+  "src": "https://npg.si.edu/object/npg_NPG.74.2?destination=node/63231%3Fedan_local%3D1%26edan_q%3DJohn%252BBrown"
+ },
+ {
+  "_id": "portrait-butler",
+  "kind": "portrait",
+  "key": "butler",
+  "file": "img/portraits/butler.jpg",
+  "credit": "Library of Congress Prints and Photographs Division",
+  "rights": "Public domain",
+  "src": "https://www.nps.gov/people/benjaminfbutler.htm"
+ },
+ {
+  "_id": "portrait-cobb",
+  "kind": "portrait",
+  "key": "cobb",
+  "file": "img/portraits/cobb.jpg",
+  "credit": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+  "rights": "No known restrictions",
+  "src": "https://www.loc.gov/pictures/item/2017894061/"
+ },
+ {
+  "_id": "portrait-davis",
+  "kind": "portrait",
+  "key": "davis",
+  "file": "img/portraits/davis.jpg",
+  "credit": "Library of Congress",
+  "rights": "Public domain",
+  "src": ""
+ },
+ {
+  "_id": "portrait-douglass",
+  "kind": "portrait",
+  "key": "douglass",
+  "file": "img/portraits/douglass.jpg",
+  "credit": "George Kendall Warren, 1879. National Archives and Records Administration, Washington, D.C.",
+  "rights": "Public domain",
+  "src": "https://www.worldhistory.org/image/20264/frederick-douglass/"
+ },
+ {
+  "_id": "portrait-garrison",
+  "kind": "portrait",
+  "key": "garrison",
+  "file": "img/portraits/garrison.jpg",
+  "credit": "Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA",
+  "rights": "No known restrictions",
+  "src": "https://www.loc.gov/pictures/resource/cph.3a28662/"
+ },
+ {
+  "_id": "portrait-h_h-dubois",
+  "kind": "portrait",
+  "key": "h:h-dubois",
+  "file": "img/portraits/h-dubois.jpg",
+  "credit": "National Portrait Gallery, Smithsonian Institution",
+  "rights": "No known restrictions",
+  "src": "https://npg.si.edu/object/npg_NPG.80.25?destination=node/63231%3Fedan_local%3D1%26edan_q%3DW.%252BE.%252BB.%252BDu%252BBois%252B%26edan_fq%255B0%255D%3Dmedia_usage%253ACC0"
+ },
+ {
+  "_id": "portrait-lincoln",
+  "kind": "portrait",
+  "key": "lincoln",
+  "file": "img/portraits/lincoln.jpg",
+  "credit": "National Portrait Gallery, Smithsonian Institution; gift of Robert and Lynne Uhler",
+  "rights": "No known restrictions",
+  "src": "https://npg.si.edu/object/npg_NPG.2014.28?destination=node/63231%3Fedan_local%3D1%26edan_q%3DAbraham%252BLincoln"
+ },
+ {
+  "_id": "portrait-mcclellan",
+  "kind": "portrait",
+  "key": "mcclellan",
+  "file": "img/portraits/mcclellan.jpg",
+  "credit": "National Portrait Gallery, Smithsonian Institution",
+  "rights": "Public domain",
+  "src": "https://npg.si.edu/object/npg_NPG.65.35?destination=node/63231%3Fedan_local%3D1%26edan_q%3DGeorge%252BB.%252BMcClellan%26edan_fq%255B0%255D%3Dmedia_usage%253ACC0"
+ },
+ {
+  "_id": "portrait-mosby",
+  "kind": "portrait",
+  "key": "mosby",
+  "file": "img/portraits/mosby.jpg",
+  "credit": "Encyclopaedia Britannica",
+  "rights": "Public domain",
+  "src": "https://www.britannica.com/biography/John-Singleton-Mosby"
+ },
+ {
+  "_id": "portrait-pollard",
+  "kind": "portrait",
+  "key": "pollard",
+  "file": "img/portraits/pollard.jpg",
+  "credit": "National Park Service",
+  "rights": "Public domain",
+  "src": "https://www.nps.gov/people/edward-alfred-pollard.htm"
+ },
+ {
+  "_id": "portrait-shaw",
+  "kind": "portrait",
+  "key": "shaw",
+  "file": "img/portraits/shaw.jpg",
+  "credit": "Library Of Congress Prints And Photographs Division Washington",
+  "rights": "No known restrictions",
+  "src": "https://www.loc.gov/item/2010647751/"
+ },
+ {
+  "_id": "portrait-sherman",
+  "kind": "portrait",
+  "key": "sherman",
+  "file": "img/portraits/sherman.jpg",
+  "credit": "National Portrait Gallery, Smithsonian Institution",
+  "rights": "Public domain",
+  "src": "https://npg.si.edu/object/npg_S_NPG.76.63?destination=node/63231%3Fedan_q%3Dwilliam%2520t%2520sherman"
+ },
+ {
+  "_id": "portrait-smalls",
+  "kind": "portrait",
+  "key": "smalls",
+  "file": "img/portraits/smalls.jpg",
+  "credit": "National Portrait Gallery, Smithsonian Institution",
+  "rights": "Public domain",
+  "src": "https://npg.si.edu/object/npg_NPG.2011.76?destination=node/63231%3Fedan_q%3Drobert%2520smalls"
+ },
+ {
+  "_id": "portrait-stowe",
+  "kind": "portrait",
+  "key": "stowe",
+  "file": "img/portraits/stowe.jpg",
+  "credit": "Encyclopædia Britannica",
+  "rights": "No known restrictions",
+  "src": "https://www.britannica.com/biography/Harriet-Beecher-Stowe"
+ },
+ {
+  "_id": "portrait-taney",
+  "kind": "portrait",
+  "key": "taney",
+  "file": "img/portraits/taney.jpg",
+  "credit": "Library of Congress, Prints and Photographs Division.",
+  "rights": "Public domain",
+  "src": "https://www.loc.gov/pictures/item/2017896009/"
+ },
+ {
+  "_id": "portrait-tubman",
+  "kind": "portrait",
+  "key": "tubman",
+  "file": "img/portraits/tubman.jpg",
+  "credit": "Horatio Seymour Squyer, 1885. National Portrait Gallery, Smithsonian Institution.",
+  "rights": "Public domain",
+  "src": ""
+ },
+ {
+  "_id": "add-p-r-ed-fort-sumter-battle-facts-and-summary-mxogycec-1",
+  "kind": "addition",
+  "quote": "Confederate guns opened fire at about 4:30 a.m. on April 12. Anderson waited until about 7:00 a.m. to reply, and Capt. Abner Doubleday fired the first Union shot.",
+  "refs": [
+   "r-ed-fort-sumter-battle-facts-and-summary-mxogycec"
+  ],
+  "target": "sumter",
+  "text": "Confederate guns opened fire at about 4:30 a.m. on 12 April, and Anderson's garrison did not reply until about 7:00 a.m. Captain Abner Doubleday fired the first Union shot."
+ },
+ {
+  "_id": "add-p-r-ed-fort-sumter-battle-facts-and-summary-mxogycec-2",
+  "kind": "addition",
+  "quote": "Forces: about 580 in all, roughly 80 Union and 500 Confederate.",
+  "refs": [
+   "r-ed-fort-sumter-battle-facts-and-summary-mxogycec"
+  ],
+  "target": "sumter",
+  "text": "About 580 men took part in all, roughly 80 on the Union side and 500 on the Confederate side."
+ },
+ {
+  "_id": "add-p-r-ed-fort-sumter-battle-facts-and-summary-mxogycec-3",
+  "kind": "addition",
+  "quote": "No one was killed in the bombardment. Anderson surrendered after running low on supplies. He and his men were allowed to lower their flag, fire a 100-gun salute and sail to New York, where they were welcomed as heroes.",
+  "refs": [
+   "r-ed-fort-sumter-battle-facts-and-summary-mxogycec"
+  ],
+  "target": "sumter",
+  "text": "No one was killed in the bombardment. Under the surrender terms, Anderson and his men lowered their flag, fired a 100-gun salute and sailed to New York, where they were welcomed as heroes."
+ },
+ {
+  "_id": "add-p-r-ed-fort-sumter-battle-facts-and-summary-mxogycec-4",
+  "kind": "addition",
+  "quote": "During the salute on April 13 a premature explosion killed Pvt. Daniel Hough and mortally wounded another soldier.",
+  "refs": [
+   "r-ed-fort-sumter-battle-facts-and-summary-mxogycec"
+  ],
+  "target": "sumter",
+  "text": "During the surrender salute, a premature explosion killed Private Daniel Hough and mortally wounded another soldier."
+ },
+ {
+  "_id": "add-p-r-ed-fort-sumter-battle-facts-and-summary-mxogycec-5",
+  "kind": "addition",
+  "quote": "Confederate troops held the fort until Charleston was evacuated on February 17, 1865.",
+  "refs": [
+   "r-ed-fort-sumter-battle-facts-and-summary-mxogycec"
+  ],
+  "target": "sumter",
+  "text": "Confederate troops held Fort Sumter until Charleston was evacuated on 17 February 1865."
+ },
+ {
+  "_id": "cite-p-r-ed-fort-sumter-battle-facts-and-summary-mxogycec-0",
+  "key": "sumter:wh",
+  "kind": "cite",
+  "quote": "The two sides exchanged fire for nearly 36 hours. No one was killed in the bombardment. Anderson surrendered after running low on supplies.",
+  "ref": "r-ed-fort-sumter-battle-facts-and-summary-mxogycec"
+ },
+ {
+  "_id": "item-ed-civil-war-glass-negatives-of-brady-and-gardner",
+  "kind": "item",
+  "node": {
+   "au": "Mathew Brady's studio and Alexander Gardner",
+   "d": "1861–1865",
+   "id": "ed-civil-war-glass-negatives-of-brady-and-gardner",
+   "n": "Civil War glass negatives of Brady and Gardner",
+   "pl": "Virginia, Washington and other war zones",
+   "q": "",
+   "repo": "Library of Congress, Prints and Photographs Division",
+   "s": "About 7,000 photographs of camps, battlefields, ruins and portraits, made on glass plates by teams working for Mathew Brady and Alexander Gardner. Students can study the war as the camera recorded it rather than as later paintings and memorials remembered it.",
+   "t": "doc"
+  },
+  "url": "https://www.loc.gov/collections/civil-war-glass-negatives/about-this-collection/",
+  "urlLabel": "Browse the photographs at the Library of Congress",
+  "year": 1863
+ },
+ {
+  "_id": "item-ed-civil-war-maps-and-atlases",
+  "kind": "item",
+  "node": {
+   "au": "Jedediah Hotchkiss and other army mapmakers",
+   "d": "1861–1865",
+   "id": "ed-civil-war-maps-and-atlases",
+   "n": "Civil War maps and atlases",
+   "pl": "Virginia and other theatres of the war",
+   "q": "",
+   "repo": "Library of Congress, Geography and Map Division",
+   "s": "About 2,240 maps and 76 atlases drawn for and during the war, gathered from the Library of Congress, the Library of Virginia and the Virginia Historical Society. They include 341 manuscript maps by the Confederate mapmaker Jedediah Hotchkiss and 210 maps from William T. Sherman's own collection, so students can see the ground commanders planned on.",
+   "t": "doc"
+  },
+  "url": "https://www.loc.gov/collections/civil-war-maps/about-this-collection/",
+  "urlLabel": "Browse the maps at the Library of Congress",
+  "year": 1864
+ },
+ {
+  "_id": "link-ed-civil-war-glass-negatives-of-brady-and-gardner--antietam",
+  "from": "ed-civil-war-glass-negatives-of-brady-and-gardner",
+  "kind": "link",
+  "label": "photographed the aftermath of",
+  "suggested": true,
+  "to": "antietam"
+ },
+ {
+  "_id": "link-ed-civil-war-glass-negatives-of-brady-and-gardner--gettysburg",
+  "from": "ed-civil-war-glass-negatives-of-brady-and-gardner",
+  "kind": "link",
+  "label": "photographed the aftermath of",
+  "suggested": true,
+  "to": "gettysburg"
+ },
+ {
+  "_id": "link-ed-civil-war-maps-and-atlases--sherman",
+  "from": "ed-civil-war-maps-and-atlases",
+  "kind": "link",
+  "label": "include maps owned by",
+  "suggested": true,
+  "to": "sherman"
+ },
+ {
+  "_id": "ref-r-ed-fort-sumter-battle-facts-and-summary-mxogycec",
+  "id": "r-ed-fort-sumter-battle-facts-and-summary-mxogycec",
+  "kind": "ref",
+  "ref": {
+   "by": "American Battlefield Trust",
+   "excerpt": "Fort Sumter, Charleston Harbor, South Carolina, April 12-14, 1861. Result: Confederate victory. Commanders: Union Maj. Robert Anderson; Confederate Brig. Gen. P.G.T. Beauregard. Forces: about 580 in all, roughly 80 Union and 500 Confederate. Confederate guns opened fire at about 4:30 a.m. on April 12. Anderson waited until about 7:00 a.m. to reply, and Capt. Abner Doubleday fired the first Union shot. The two sides exchanged fire for nearly 36 hours. No one was killed in the bombardment. Anderson surrendered after running low on supplies. He and his men were allowed to lower their flag, fire a 100-gun salute and sail to New York, where they were welcomed as heroes. During the salute on April 13 a premature explosion killed Pvt. Daniel Hough and mortally wounded another soldier. Confederate troops held the fort until Charleston was evacuated on February 17, 1865.",
+   "site": "battlefields.org",
+   "t": "web",
+   "title": "Fort Sumter: battle facts and summary",
+   "url": "https://www.battlefields.org/learn/civil-war/battles/fort-sumter",
+   "year": ""
+  }
+ }
+]

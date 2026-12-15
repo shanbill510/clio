@@ -1,0 +1,19 @@
+name: Suggest a source
+description: A document, book or reference page Clio should use.
+title: "New source: "
+labels: ["new source"]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: The source
+      description: Title, author or creator, year, publisher or archive, and a link to read it online.
+    validations:
+      required: true
+  - type: textarea
+    id: passages
+    attributes:
+      label: Passages that matter
+      description: Paste the passages, word for word, and say which Clio pages they support or correct.
+    validations:
+      required: true

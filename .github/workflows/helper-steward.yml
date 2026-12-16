@@ -21,7 +21,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
-  checks: read
+  actions: write
   id-token: write
 
 concurrency:
@@ -42,7 +42,14 @@ jobs:
       BRANCH: ${{ github.event.workflow_run.head_branch }}
       SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - name: Read the verdict and the Check result
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_branch }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Read the verdict and run the Check
         id: s
         run: |
           pr=$(gh pr list -R "$REPO" --head "$BRANCH" --state open --json number -q '.[0].number')
@@ -59,11 +66,7 @@ jobs:
           verdict=""
           case " $verdicts " in *" fail "*) verdict=fail;; *" pass "*) verdict=pass;; esac
           rounds=$(gh api "repos/$REPO/pulls/$pr/commits" --paginate -q '[.[] | select(.commit.message|startswith("Steward fix"))] | length')
-          check=""
-          for i in $(seq 1 30); do
-            check=$(gh api "repos/$REPO/commits/$SHA/check-runs" -q '[.check_runs[] | select(.name=="check")] | .[0].conclusion // ""')
-            [ -n "$check" ] && break; sleep 20
-          done
+          if node tools/check.mjs; then check=success; else check=failure; fi
           echo "PR #$pr verdict=${verdict:-none} check=${check:-none} fix-rounds=$rounds" | tee -a "$GITHUB_STEP_SUMMARY"
           act=wait
           if [ "$verdict" = "pass" ] && [ "$check" = "success" ]; then act=pass
@@ -96,15 +99,6 @@ jobs:
           gh pr edit "$PR" -R "$REPO" --add-label "needs a person"
           gh pr comment "$PR" -R "$REPO" --body "Steward: two rounds of fixes did not clear every citation. Please review the checker's notes above."
 
-      - uses: actions/checkout@v5
-        if: steps.s.outputs.act == 'fix'
-        with:
-          ref: ${{ github.event.workflow_run.head_branch }}
-          fetch-depth: 1
-      - uses: actions/setup-node@v5
-        if: steps.s.outputs.act == 'fix'
-        with:
-          node-version: 22
       - uses: anthropics/claude-code-action@v1
         if: steps.s.outputs.act == 'fix'
         with:
@@ -127,10 +121,23 @@ jobs:
             Never add new claims. When unsure, remove. If you remove an agenda item's content,
             set its status in data/agenda.json back to "open" with a one-line "note".
             Then run `node tools/check.mjs` until it passes, and finish with
-            `git add data/edits.json data/agenda.json`, `git commit -m "Steward fix: <what>"` (one -m, one line; separate commands, not chained with &&) and
-            `git push origin BRANCH` (BRANCH from above, e.g. `git push origin research/run-123`). Then post one short comment with
-            `gh pr comment` listing what you fixed and what you removed.
+            `git add data/edits.json data/agenda.json` and `git commit -m "Steward fix: <what>"`
+            (one -m, one line; separate commands, not chained with &&). Do not push: the workflow
+            pushes your commit and asks the citation checker to review it again. Then post one
+            short comment with `gh pr comment` listing what you fixed and what you removed.
           claude_args: |
             --model claude-sonnet-5-5
             --max-turns 40
-            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh api repos/*/issues/*/comments*),Bash(node tools/check.mjs),Bash(node tools/check.mjs:*),Bash(git log:*),Bash(git branch:*),Bash(git add data/edits.json data/agenda.json),Bash(git commit:*),Bash(git push origin research/:*),Bash(git status),Bash(git diff:*)"
+            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh api repos/*/issues/*/comments*),Bash(node tools/check.mjs),Bash(node tools/check.mjs:*),Bash(git log:*),Bash(git branch:*),Bash(git add data/edits.json data/agenda.json),Bash(git commit:*),Bash(git status),Bash(git diff:*)"
+      - name: Push the fix and ask for a new review
+        if: steps.s.outputs.act == 'fix'
+        env:
+          PR: ${{ steps.s.outputs.pr }}
+        run: |
+          if [ "$(git rev-list --count "origin/$BRANCH..HEAD")" -gt 0 ]; then
+            git push origin "HEAD:$BRANCH"
+            gh workflow run helper-citations.yml -R "$REPO" --ref "$BRANCH" -f pr="$PR" \
+              || gh pr comment "$PR" -R "$REPO" --body "Steward: fix pushed. This branch predates automatic re-review; comment \"@claude check the citations\" to review it again."
+          else
+            echo "Claude made no commit." >> "$GITHUB_STEP_SUMMARY"
+          fi

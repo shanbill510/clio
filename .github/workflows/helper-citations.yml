@@ -6,6 +6,11 @@
 name: Site helper (citation check)
 
 on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number to review (the steward starts this after a fix)"
+        required: true
   pull_request:
     types: [opened, synchronize, ready_for_review]
     paths:
@@ -18,12 +23,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: citations-${{ github.event.pull_request.number }}
+  group: citations-${{ github.event.pull_request.number || inputs.pr }}
   cancel-in-progress: true
 
 jobs:
   review:
-    if: github.event.pull_request.draft == false
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -37,7 +42,7 @@ jobs:
           allowed_bots: "claude[bot]"
           prompt: |
             REPO: ${{ github.repository }}
-            PR NUMBER: ${{ github.event.pull_request.number }}
+            PR NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
 
             You are Clio's citation checker. Follow CLAUDE.md.
 

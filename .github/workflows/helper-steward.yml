@@ -106,13 +106,14 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           allowed_bots: "claude[bot]"
+          show_full_output: true
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ steps.s.outputs.pr }}
             BRANCH: ${{ github.event.workflow_run.head_branch }}
 
             You are Clio's steward. Follow CLAUDE.md exactly. The citation checker or the Check
-            found problems in this pull request. Read them with `gh pr view PR --comments` and run
+            found problems in this pull request. Read them with `gh pr view PR --comments` (PR is the number above) and run
             `node tools/check.mjs`.
             For each item that is not Supported, in data/edits.json either:
               - fix it: open the source with WebFetch, and correct the sentence, quote or excerpt
@@ -128,4 +129,4 @@ jobs:
           claude_args: |
             --model claude-sonnet-5-5
             --max-turns 40
-            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,Bash(gh pr view:*),Bash(gh pr comment:*),Bash(node tools/check.mjs),Bash(git add data/edits.json data/agenda.json),Bash(git commit -m :*),Bash(git push origin HEAD:research/:*),Bash(git status),Bash(git diff:*)"
+            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh api repos/*/issues/*/comments*),Bash(node tools/check.mjs),Bash(node tools/check.mjs:*),Bash(git log:*),Bash(git branch:*),Bash(git add data/edits.json data/agenda.json),Bash(git commit -m :*),Bash(git push origin HEAD:research/:*),Bash(git status),Bash(git diff:*)"

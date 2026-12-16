@@ -131,4 +131,4 @@ jobs:
           claude_args: |
             --model claude-sonnet-5-5
             --max-turns 60
-            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,WebSearch,Bash(printenv TOPIC),Bash(printenv TASK),Bash(gh pr list:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(node tools/check.mjs),Bash(node tools/gaps.mjs:*),Bash(git checkout -b research/:*),Bash(git add data/edits.json data/agenda.json),Bash(git commit -m :*),Bash(git push -u origin research/:*),Bash(git status),Bash(git diff:*),Bash(gh pr create:*)"
+            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,WebSearch,Bash(printenv TOPIC),Bash(printenv TASK),Bash(gh pr list:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(node tools/check.mjs),Bash(node tools/gaps.mjs:*),Bash(git checkout -b research/:*),Bash(git add data/edits.json data/agenda.json),Bash(git commit:*),Bash(git push -u origin research/:*),Bash(git status),Bash(git diff:*),Bash(gh pr create:*)"

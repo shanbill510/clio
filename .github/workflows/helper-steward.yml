@@ -21,7 +21,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
-  checks: read
+  actions: write
   id-token: write
 
 concurrency:
@@ -41,25 +41,32 @@ jobs:
       REPO: ${{ github.repository }}
       BRANCH: ${{ github.event.workflow_run.head_branch }}
       SHA: ${{ github.event.workflow_run.head_sha }}
-      SINCE: ${{ github.event.workflow_run.run_started_at }}
     steps:
-      - name: Read the verdict and the Check result
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_branch }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Read the verdict and run the Check
         id: s
         run: |
           pr=$(gh pr list -R "$REPO" --head "$BRANCH" --state open --json number -q '.[0].number')
           if [ -z "$pr" ]; then echo "No open pull request for $BRANCH."; echo "act=none" >> "$GITHUB_OUTPUT"; exit 0; fi
           head=$(gh pr view "$pr" -R "$REPO" --json headRefOid -q .headRefOid)
           if [ "$head" != "$SHA" ]; then echo "Newer commits exist; a later run will decide."; echo "act=none" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # Only trust verdicts written by the helpers themselves, after this review started.
-          verdict=$(gh api "repos/$REPO/issues/$pr/comments" --paginate \
-            -q "[.[] | select((.user.login|test(\"^(claude|github-actions)\\\\[bot\\\\]$\")) and .updated_at >= \"$SINCE\" and (.body|test(\"CLIO-VERDICT:\")))] | last | .body // \"\"" \
-            | grep -o 'CLIO-VERDICT: [a-z]*' | tail -1 | cut -d' ' -f2)
+          # Only trust verdicts written by the helpers themselves, after the newest commit.
+          SINCE=$(gh api "repos/$REPO/commits/$SHA" -q .commit.committer.date)
+          # Any "fail" written after the newest commit wins over a "pass": reviews can disagree,
+          # and the steward takes the cautious one.
+          verdicts=$(gh api "repos/$REPO/issues/$pr/comments" --paginate \
+            -q ".[] | select((.user.login|test(\"^(claude|github-actions)\\\\[bot\\\\]$\")) and .updated_at >= \"$SINCE\" and (.body|test(\"CLIO-VERDICT:\"))) | .body" \
+            | grep -o 'CLIO-VERDICT: [a-z]*' | cut -d' ' -f2 | sort -u | tr '\n' ' ')
+          verdict=""
+          case " $verdicts " in *" fail "*) verdict=fail;; *" pass "*) verdict=pass;; esac
           rounds=$(gh api "repos/$REPO/pulls/$pr/commits" --paginate -q '[.[] | select(.commit.message|startswith("Steward fix"))] | length')
-          check=""
-          for i in $(seq 1 30); do
-            check=$(gh api "repos/$REPO/commits/$SHA/check-runs" -q '[.check_runs[] | select(.name=="check")] | .[0].conclusion // ""')
-            [ -n "$check" ] && break; sleep 20
-          done
+          if node tools/check.mjs; then check=success; else check=failure; fi
           echo "PR #$pr verdict=${verdict:-none} check=${check:-none} fix-rounds=$rounds" | tee -a "$GITHUB_STEP_SUMMARY"
           act=wait
           if [ "$verdict" = "pass" ] && [ "$check" = "success" ]; then act=pass
@@ -92,26 +99,19 @@ jobs:
           gh pr edit "$PR" -R "$REPO" --add-label "needs a person"
           gh pr comment "$PR" -R "$REPO" --body "Steward: two rounds of fixes did not clear every citation. Please review the checker's notes above."
 
-      - uses: actions/checkout@v5
-        if: steps.s.outputs.act == 'fix'
-        with:
-          ref: ${{ github.event.workflow_run.head_branch }}
-          fetch-depth: 1
-      - uses: actions/setup-node@v5
-        if: steps.s.outputs.act == 'fix'
-        with:
-          node-version: 22
       - uses: anthropics/claude-code-action@v1
         if: steps.s.outputs.act == 'fix'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          allowed_bots: "claude[bot]"
+          show_full_output: true
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ steps.s.outputs.pr }}
             BRANCH: ${{ github.event.workflow_run.head_branch }}
 
             You are Clio's steward. Follow CLAUDE.md exactly. The citation checker or the Check
-            found problems in this pull request. Read them with `gh pr view PR --comments` and run
+            found problems in this pull request. Read them with `gh pr view PR --comments` (PR is the number above) and run
             `node tools/check.mjs`.
             For each item that is not Supported, in data/edits.json either:
               - fix it: open the source with WebFetch, and correct the sentence, quote or excerpt
@@ -121,10 +121,23 @@ jobs:
             Never add new claims. When unsure, remove. If you remove an agenda item's content,
             set its status in data/agenda.json back to "open" with a one-line "note".
             Then run `node tools/check.mjs` until it passes, and finish with
-            `git add data/edits.json data/agenda.json`, `git commit -m "Steward fix: <what>"` and
-            `git push origin HEAD:BRANCH` (BRANCH from above). Then post one short comment with
-            `gh pr comment` listing what you fixed and what you removed.
+            `git add data/edits.json data/agenda.json` and `git commit -m "Steward fix: <what>"`
+            (one -m, one line; separate commands, not chained with &&). Do not push: the workflow
+            pushes your commit and asks the citation checker to review it again. Then post one
+            short comment with `gh pr comment` listing what you fixed and what you removed.
           claude_args: |
             --model claude-sonnet-5-5
             --max-turns 40
-            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,Bash(gh pr view:*),Bash(gh pr comment:*),Bash(node tools/check.mjs),Bash(git add data/edits.json data/agenda.json),Bash(git commit -m :*),Bash(git push origin HEAD:research/:*),Bash(git status),Bash(git diff:*)"
+            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh api repos/*/issues/*/comments*),Bash(node tools/check.mjs),Bash(node tools/check.mjs:*),Bash(git log:*),Bash(git branch:*),Bash(git add data/edits.json data/agenda.json),Bash(git commit:*),Bash(git status),Bash(git diff:*)"
+      - name: Push the fix and ask for a new review
+        if: steps.s.outputs.act == 'fix'
+        env:
+          PR: ${{ steps.s.outputs.pr }}
+        run: |
+          if [ "$(git rev-list --count "origin/$BRANCH..HEAD")" -gt 0 ]; then
+            git push origin "HEAD:$BRANCH"
+            gh workflow run helper-citations.yml -R "$REPO" --ref "$BRANCH" -f pr="$PR" \
+              || gh pr comment "$PR" -R "$REPO" --body "Steward: fix pushed. This branch predates automatic re-review; comment \"@claude check the citations\" to review it again."
+          else
+            echo "Claude made no commit." >> "$GITHUB_STEP_SUMMARY"
+          fi

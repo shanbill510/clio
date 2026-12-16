@@ -36,6 +36,9 @@ if (existsSync('data/archive.json')) {
     if (v.text && (!/^data\/texts\/[a-z0-9-]+\.txt$/.test(v.text.file) || !existsSync(v.text.file))) fail(`data/archive.json ${doc}: missing typed text ${v.text.file}`);
   }
 }
+// 3d. the map outlines must load.
+if (!existsSync('data/map-states.json')) fail('data/map-states.json (the map outlines) is missing.');
+else { try { const m = JSON.parse(readFileSync('data/map-states.json', 'utf8')); if (!Array.isArray(m.states) || m.states.length < 40) fail('data/map-states.json looks incomplete.'); } catch (e) { fail(`data/map-states.json is not valid JSON: ${e.message}`); } }
 // 3c. data/agenda.json: the helpers' shared to-do list.
 if (existsSync('data/agenda.json')) {
   let ag = null;
@@ -62,6 +65,10 @@ const ids = new Set();
 const isUrl = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
 for (const [i, e] of (Array.isArray(edits) ? edits : []).entries()) {
   const at = `data/edits.json entry ${i + 1}`;
+    if (e.kind === 'item' && (e.lat !== undefined || e.lon !== undefined)) {
+      const la = +e.lat, lo = +e.lon;
+      if (!(la > 24 && la < 50 && lo > -125 && lo < -66)) fail(`${at} (item) lat/lon must be a place in the lower 48 states, e.g. "lat":38.81,"lon":-77.52`);
+    }
   if (!e || typeof e !== 'object') { fail(`${at} is not an object.`); continue; }
   if (!KINDS.has(e.kind)) fail(`${at} has an unknown kind: ${e.kind}`);
   if (!e._id) fail(`${at} has no _id.`);

@@ -39,6 +39,7 @@ New content goes in `data/edits.json` only, never in `index.html`. Add entries t
 4. **A new event, person or document** (`item`). `t` is `evt`, `per`, `doc`, `idea` or `book`. The id must start with `ed-`. `year` is decimal, so 1 July 1863 is 1863.5:
    `{"_id":"item-ed-NAME","kind":"item","node":{"id":"ed-NAME","t":"evt","n":"Battle of …","d":"29–30 Aug 1862","s":"One-sentence summary."},"year":1862.66,"url":"https://source","urlLabel":"Battle page at the American Battlefield Trust"}`
    Then give it `addition`s with sources, so its details carry footnotes.
+   For an event or document tied to a place, add `"lat"` and `"lon"` (decimal degrees, e.g. `"lat":38.81,"lon":-77.52`) so it appears on Clio's map. Use the place named in your source; the map only needs the right town or battlefield.
 5. **A connection** (`link`). The label reads as a sentence: "[from] label [to]".
    `{"_id":"link-ed-NAME--lee","kind":"link","from":"lee","to":"ed-NAME","label":"commanded"}`
 

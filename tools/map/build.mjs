@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'fs';
+import * as topo from 'topojson-client';
+import {presimplify,simplify} from 'topojson-simplify';
+import {geoPath} from 'd3-geo';
+let t=JSON.parse(readFileSync('node_modules/us-atlas/states-albers-10m.json'));
+t=simplify(presimplify(t),0.35);
+const path=geoPath(null).digits(1);
+const fc=topo.feature(t,t.objects.states);
+const skip=new Set(['02','15','60','66','69','72','78']);
+const states=fc.features.filter(f=>!skip.has(f.id)).map(f=>({f:f.id,n:f.properties.name,d:path(f)}));
+const out={note:'US state outlines (modern boundaries) from us-atlas (Natural Earth / US Census, public domain), projected Albers, 975x610.',w:975,h:610,states};
+writeFileSync('/home/claude/clio-repo/data/map-states.json',JSON.stringify(out));
+console.log(states.length, Math.round(JSON.stringify(out).length/1024)+'KB');

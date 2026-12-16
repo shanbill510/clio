@@ -75,6 +75,7 @@ Five helpers do routine work on GitHub. Four of them use Claude. They follow the
 | `img/portraits/` | Public-domain portraits, credited in `data/edits.json` and [CREDITS.md](CREDITS.md) |
 | `tools/check.mjs` | Checks the code and data. Run with `node tools/check.mjs` |
 | `tools/gaps.mjs` | Lists paragraphs that still need a source |
+| `data/map-states.json`, `tools/map/` | State outlines for the Map page and the script that builds them |
 | `data/agenda.json` | The helpers' shared to-do list and the leads they find |
 | `tools/fetch-archive.mjs` | Downloads full-resolution scans and typed texts (the Archive workflow runs it) |
 | `data/archive.json`, `data/texts/`, `img/hi/` | Full-resolution scans and typed texts of primary sources |

@@ -473,6 +473,19 @@
    ],
    "priority": 1,
    "status": "open"
+  },
+  {
+   "id": "map-places",
+   "kind": "source",
+   "title": "Map: add places for new items and check the state dates",
+   "why": "Clio's map shows events by place. New items need lat/lon; the readmission dates in index.html (MREA) should be checked against Congress's own records.",
+   "look_in": [
+    "US House History, Art & Archives (history.house.gov)",
+    "US Senate Historical Office (senate.gov)",
+    "National Park Service park pages"
+   ],
+   "priority": 2,
+   "status": "open"
   }
  ],
  "leads": []

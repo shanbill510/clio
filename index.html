@@ -44,7 +44,7 @@ nav a[aria-current]{background:rgba(255,255,255,.14)}
   <a class="logo" href="#">Clio<span>.</span></a>
   <form id="gs" class="gs" role="search" autocomplete="off"><input id="gq" type="search" placeholder="Search people, sources, ideas, years" aria-label="Search all of Clio" aria-controls="gres"><div id="gres" class="gres" hidden></div></form>
   <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav"><a href="#">Timeline</a><a href="#browse">Browse</a><a href="#archive">Archive</a><a href="#sources">Sources</a><a href="#library">My Library <span id="lc" class="lc"></span></a><a href="#teach">Teach</a><a href="#open">Open source</a><a href="#editor">Editor</a></nav>
+  <nav id="nav"><a href="#">Timeline</a><a href="#browse">Browse</a><a href="#map">Map</a><a href="#archive">Archive</a><a href="#sources">Sources</a><a href="#library">Library <span id="lc" class="lc"></span></a><a href="#teach">Teach</a><a href="#open">About</a><a href="#editor">Editor</a></nav>
   <div class="hicons"><button class="hib" data-tour aria-label="Take the tour" title="Take the tour"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg></button><a class="hib" id="setbtn" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></a></div>
 </div></header>
 
@@ -235,6 +235,25 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--doc);back
 .deep a b{display:block}.deep a span{font-size:13px;color:var(--mut)}.deep a:hover{border-color:var(--acc,#b5452b)}
 .anq{margin:10px 0}.anq label{display:block;font-weight:600;margin-bottom:4px}.anq .hint{font-size:13px;color:var(--mut);margin:0 0 4px}
 .anq textarea{width:100%;min-height:64px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);box-sizing:border-box}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}@media(max-width:900px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:12px;background:#f4efe4;overflow:hidden;touch-action:none}
+html.dark .mapbox,[data-theme=dark] .mapbox{background:#1f2530}
+.mapbox svg{display:block;width:100%;height:auto;cursor:grab}.mapbox svg.drag{cursor:grabbing}
+.mapbox .st{stroke:#fff;stroke-width:.7;transition:fill .35s}.mapbox .st:hover{stroke:#111;stroke-width:1.4}
+.mapbox .mk{cursor:pointer}.mapbox .mk circle{stroke:#fff;stroke-width:1.2}.mapbox .mk.old circle{opacity:.45}.mapbox .mk:hover circle,.mapbox .mk:focus circle{stroke:#111;stroke-width:2}
+.mapbox .mk.hl circle{stroke:#f2c14e;stroke-width:3}
+.mapbox .mk:focus{outline:none}
+.mapctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.mapctl button{min-width:38px;min-height:38px;font-size:18px}
+.maptip{position:absolute;pointer-events:none;background:#111d;color:#fff;padding:5px 9px;border-radius:6px;font-size:13px;max-width:240px;transform:translate(-50%,-120%);white-space:nowrap}
+.maptime{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 6px}.maptime input[type=range]{flex:1 1 260px;accent-color:var(--acc,#b5452b)}
+.maptime .when{font-size:22px;font-weight:700;min-width:150px;font-variant-numeric:tabular-nums}
+.mapjump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.mapjump button{min-height:34px;font-size:13px}
+.maplegend{display:grid;gap:6px;margin:0 0 14px}.maplegend span{display:flex;gap:8px;align-items:center;font-size:14px}.maplegend i{width:16px;height:16px;border-radius:3px;display:inline-block;flex:none}
+.mapside h2{font-size:17px;margin:14px 0 6px}.mapside ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.mapside li button{all:unset;cursor:pointer;display:block;padding:6px 8px;border-radius:6px;width:100%;box-sizing:border-box}.mapside li button:hover,.mapside li button:focus-visible{background:var(--soft)}
+.mapside li small{display:block;color:var(--mut);font-size:12px}
+.mapcount{font-size:14px;color:var(--mut);margin:0 0 6px}
+.minimap{margin:12px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f4efe4}.minimap svg{display:block;width:100%;height:auto}
 .dctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
 .dctl button{min-height:40px}.dctl button[disabled]{opacity:.4;cursor:default}
 .dtext h1{font-size:clamp(26px,3vw,36px);margin:6px 0 10px}
@@ -1302,7 +1321,7 @@ function readerParts(key){
   }
   if(n.t==='evt'&&EVTD[key]){const[bg,wh,wy]=EVTD[key];const FR=fnRender(withAdds([{head:'Background',html:esc(bg),key:key+':bg'},{head:'What happened',html:esc(wh),key:key+':wh'},{head:'Why it mattered',html:esc(wy),key:key+':wy'}],key),{uid:'r'});
     const mapU=['bg','wh','wy'].flatMap(k=>citesFor(key+':'+k)).map(r=>(refOf(r)||{}).url).find(u=>/battlefields\.org\/learn\/civil-war\/battles\//.test(u||''));
-    return {t:'evt',kind:'Event',dates:n.d,name:n.n,role:'',tabs:[['ov','Overview',`<p class="dek">${esc(n.s)}</p>${mapU?`<p class="maplink"><a href="${esc(mapU)}" target="_blank" rel="noopener">Battle maps and details at the American Battlefield Trust ↗</a></p>`:''}${FR.body}${FR.notes}`],conn],foot:tl(key)}}
+    return {t:'evt',kind:'Event',dates:n.d,name:n.n,role:'',tabs:[['ov','Overview',`<p class="dek">${esc(n.s)}</p>${miniMapHtml(key)}${mapU?`<p class="maplink"><a href="${esc(mapU)}" target="_blank" rel="noopener">Battle maps and details at the American Battlefield Trust ↗</a></p>`:''}${FR.body}${FR.notes}`],conn],foot:tl(key)}}
   return {t:n.t,kind:TYPES[n.t][0],dates:n.d,name:n.n,role:'',tabs:[['ov','Overview',`${n.q?`<blockquote>“${esc(n.q)}”</blockquote>`:''}<p>${esc(n.s)}</p>${(F=>F.body+F.notes)(fnRender(addsBlocks(key).map((b,i)=>({...b,head:i?null:'From the sources'})),{uid:'r'}))}`],conn],foot:tl(key)};
 }
 const keyName=k=>k.startsWith('h:')?(HIST[k.slice(2)]||{}).n:(byId[k]||{}).n;
@@ -1435,6 +1454,17 @@ function viewOpen(){
 
 /* ---------- timeline (default view) ---------- */
 const Y={blockade:1861.35,peninsula:1862.45,fredericksburg:1862.95,chancellorsville:1863.33,chattanooga:1863.9,richmond:1865.25,bennett:1865.32,'d-const':1787,missouri:1820.2,'d-garrison':1831.0,turnerreb:1831.64,fsa:1850.71,'d-fd1852':1852.51,utc:1852.22,kn:1854.41,'d-lee1856':1856.99,'d-dred':1857.18,brownraid:1859.79,'d-brown':1859.92,'d-mercury':1860.975,'d-csacon':1861.19,'d-ballou':1861.53,'d-gooding':1863.74,'d-hodges':1864.26,'d-cobb':1865.02,freedb:1865.168,'d-fd1865':1865.26,'d-anderson':1865.6,blackcodes:1865.86,cra1866:1866.27,recacts:1867.2,am14:1868.52,'d-14':1868.521,am15:1870.09,'d-15':1870.091,revelsseat:1870.15,kkkact:1871.3,colfax:1873.28,end1877:1877.3,'d-grantmem':1885.5,udc:1894.7,plessy:1896.38,'d-mosby':1907.42,'b-dubois':1935,'b-fonerrecon':1988.5,'b-mcpcause':1997,'b-manning':2007.5,'d-house':1858.46,'d-first':1861.17,'d-ga':1861.08,bullrun:1861.55,shiloh:1862.26,antietam:1862.71,draftriots:1863.53,wagner:1863.545,pillow:1864.28,overland:1864.4,equalpay:1864.45,atlanta:1864.67,'d-sherman':1864.7,e1864:1864.85,march:1864.92,'d-sfo15':1865.04,'d-terms':1865.271,assassination:1865.29,'b-glatthaar':1990,'b-grimsley':1995,'b-faust':2008,e1860:1860.85,scsec:1860.97,'d-sc':1860.98,'d-ms':1861.03,'d-corner':1861.22,sumter:1861.28,monroe:1861.38,donelson:1862.12,'d-donelson':1862.125,planter:1862.36,'d-greeley':1862.64,emanc:1863.0,'d-emanc':1863.001,combahee:1863.42,gettysburg:1863.5,vicksburg:1863.505,'d-fd1863':1863.51,'d-gaddr':1863.88,am13:1865.08,'d-13':1865.081,'d-second':1865.17,appomattox:1865.27,'d-go9':1865.275,'d-or':1880,'d-davis':1881,'b-grantm':1885,'b-mcp':1988,'b-berlin':1992,'b-gn':2000,'b-dew':2001.1,'b-blight':2001.2,'b-larson':2004,'b-pryor':2007,'b-foner':2010,'b-chernow':2017};
+// Approximate locations, for placing markers only.
+const GEO={scsec:[32.776,-79.931],sumter:[32.7523,-79.8747],monroe:[37.0035,-76.3067],donelson:[36.4837,-87.8564],planter:[32.79,-79.95],combahee:[32.63,-80.68],
+ gettysburg:[39.8115,-77.2253],vicksburg:[32.3446,-90.851],appomattox:[37.3772,-78.7964],bullrun:[38.8128,-77.5217],shiloh:[35.1508,-88.3214],antietam:[39.4747,-77.7442],
+ draftriots:[40.73,-73.99],wagner:[32.746,-79.884],pillow:[35.636,-89.841],overland:[38.31,-77.74],peninsula:[37.54,-77.27],fredericksburg:[38.3032,-77.4605],
+ chancellorsville:[38.3104,-77.6339],chattanooga:[35.0456,-85.3097],richmond:[37.2279,-77.4019],bennett:[36.0215,-78.9837],atlanta:[33.749,-84.388],march:[32.0809,-81.0912],
+ assassination:[38.8967,-77.0257],turnerreb:[36.68,-77.1],brownraid:[39.3254,-77.7389],colfax:[31.5196,-92.7043],udc:[36.1627,-86.7816],'ed-chickamauga':[34.94,-85.26],
+ 'd-sc':[32.78,-79.94],'d-ms':[32.2988,-90.1848],'d-corner':[32.08,-81.1],'d-greeley':[38.9,-77.04],'d-emanc':[38.897,-77.036],'d-gaddr':[39.83,-77.23],'d-donelson':[36.49,-87.86],
+ 'd-fd1863':[39.9526,-75.1652],'d-go9':[37.38,-78.8],'d-second':[38.889,-77.009],'d-house':[39.7817,-89.6501],'d-ga':[33.0801,-83.2321],'d-sherman':[33.76,-84.39],'d-sfo15':[32.07,-81.1],
+ 'd-terms':[37.375,-78.79],'d-garrison':[42.3601,-71.0589],'d-fd1852':[43.1566,-77.6088],'d-lee1856':[25.9,-97.49],'d-brown':[39.289,-77.8597],'d-mercury':[32.77,-79.93],
+ 'd-csacon':[32.3668,-86.3],'d-ballou':[38.9,-77.06],'d-gooding':[32.7,-79.88],'d-cobb':[32.8407,-83.6324],'d-fd1865':[42.36,-71.06],'d-anderson':[39.7589,-84.1916],'d-first':[38.889,-77.01]};
+
 const YR={Roots:'How slavery divided the nation, 1787–1859',Recon:'Rights won and lost, 1866–1877',Memory:'Memoirs, monuments and Jim Crow, 1878–1949','1864':'Overland, Atlanta, re-election','1860':'Lincoln elected, secession begins','1861':'The war begins','1862':'Escapes, victories, a change of aims','1863':'Emancipation, Gettysburg, Vicksburg','1865':'Surrender and the end of slavery',After:'Memoirs and the Lost Cause',Hist:'How historians read the war'};
 const grp=n=>{const y=Y[n.id];return n.t==='book'&&y>=1900?'Hist':y<1860?'Roots':y<1866?String(Math.floor(y)):y<1878?'Recon':y<1950?'Memory':'Hist'};
 const grpName=g=>({Roots:'Roots of the war',Recon:'Reconstruction',Memory:'Memory',Hist:'Historians'})[g]||g;
@@ -1521,7 +1551,7 @@ let tlScroll=false;
 function render(){
   const r=location.hash.slice(1);
   const browseR=r==='browse'||r.startsWith('browse/')||['articles','people'].includes(r)||r.startsWith('src-')||r.startsWith('a-');
-  for(const a of document.querySelectorAll('#nav a')){const h=a.getAttribute('href').slice(1);const on=h===''?(!browseR&&!['open','library','editor','sources','settings','teach','archive'].includes(r)):h==='browse'?browseR:r===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  for(const a of document.querySelectorAll('#nav a')){const h=a.getAttribute('href').slice(1);const on=h===''?(!browseR&&!['open','library','editor','sources','settings','teach','archive','map'].includes(r)):h==='browse'?browseR:r===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   let openAfter=null;
   if(tro){tro.disconnect();tro=null}
   closeModal(true);
@@ -1530,6 +1560,7 @@ function render(){
   if(art)h=viewArticle(art);
   else if(r==='sources')h=viewSources();
   else if(r==='archive')h=viewArchive();
+  else if(r==='map')h=viewMap();
   else if(r==='browse'||r.startsWith('browse/')||['articles','people'].includes(r)||r.startsWith('src-')){
     const f={articles:'art',people:'people'}[r]||(r.startsWith('src-')?((byId[r.slice(4)]||{}).t||'all'):r.slice(7));if(f&&BF.some(x=>x[0]===f)){bf=f;bv=null;bq=''}
     if(r.startsWith('src-')&&byId[r.slice(4)])openAfter=r.slice(4);
@@ -1544,6 +1575,7 @@ function render(){
   if(h.includes('id="tl"')){mountTimeline();if(tlScroll){tlScroll=false;refreshTimeline(true)}}
   if(r==='editor')edWire();
   if(r==='archive')arWire();
+  if(r==='map')mapWire();
   try{if(r.startsWith('a-')&&sessionStorage.getItem('clio-jumpguide')){sessionStorage.removeItem('clio-jumpguide');setTimeout(()=>{const st=$('#sth');if(st){st.scrollIntoView({block:'start'});st.tabIndex=-1;st.focus({preventScroll:true})}},60)}}catch(e){}
   if(openAfter)openReader(openAfter);
   renderReader();
@@ -1746,6 +1778,77 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.a
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ancopy]');if(!b)return;const id=b.dataset.ancopy,n=byId[id],a=anGet(id);
   const txt=`Source analysis: ${n.n}\n${n.au}, “${n.n},” ${n.d}. ${n.repo}.\n\n`+ANQ.map(([k,q])=>`${q}\n${a[k]||''}`).join('\n\n');
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='Copied ✓'},()=>{b.textContent='Copy failed: select the text instead'})});
+/* ---------- Clio map: where it happened, and where each state stood on any date ---------- */
+const mProj=(lat,lon)=>{const R=Math.PI/180,n=0.6028370046288244,c=1.351221325417899,r0=1.9282500093701398,l=(lon+96)*R,r=Math.sqrt(c-2*n*Math.sin(lat*R))/n;
+  return [487.5+(r*Math.sin(l*n)+0.00809379095359925)*1300,305-(r0-r*Math.cos(l*n)-0.6461624304055988)*1300]};
+const mDate=s=>{const [y,m,d]=s.split('-').map(Number);return y+((Date.UTC(y,m-1,d)-Date.UTC(y,0,1))/864e5)/365};
+// State status over time. Secession dates: National Park Service. Readmission: dates each state was readmitted to representation in Congress.
+const MSEC={'45':'1860-12-20','28':'1861-01-09','12':'1861-01-10','01':'1861-01-11','13':'1861-01-19','22':'1861-01-26','48':'1861-02-01','51':'1861-04-17','05':'1861-05-06','37':'1861-05-20','47':'1861-06-08'};
+const MREA={'47':'1866-07-24','05':'1868-06-22','12':'1868-06-25','37':'1868-07-04','45':'1868-07-09','22':'1868-07-09','01':'1868-07-13','51':'1870-01-26','28':'1870-02-23','48':'1870-03-30','13':'1870-07-15'};
+const MBORDER={'10':1,'24':1,'21':1,'29':1};
+const MSTATEHOOD={'20':'1861-01-29','54':'1863-06-20','32':'1864-10-31','31':'1867-03-01','08':'1876-08-01'};
+const MTERR={'53':1,'16':1,'30':1,'56':1,'38':1,'46':1,'49':1,'04':1,'35':1,'40':1};
+const MSURR=mDate('1865-04-09');
+const MKIND={union:['#5b7fae','Union state'],csa:['#b5452b','Confederate state'],border:['#d1a53a','Border slave state (stayed in the Union)'],wv:['#c9b26b','Western Virginia: Unionist, a state from June 1863'],
+ unrecon:['#e0a493','Former Confederate state, not yet readmitted'],readm:['#a9b9d6','Readmitted to Congress'],terr:['#d9d3c7','Territory'],none:['#e8e4dc','']};
+function mStatus(f,t){f=String(f).padStart(2,'0');const k=+f;
+  if(MSEC[f]){const sec=mDate(MSEC[f]),rea=mDate(MREA[f]);if(t<sec)return 'union';if(t<MSURR)return 'csa';if(t<rea)return 'unrecon';return 'readm'}
+  if(MBORDER[f])return 'border';if(k===54)return t<mDate('1863-06-20')?'wv':'union';
+  const sh=MSTATEHOOD[f];if(sh)return t<mDate(sh)?'terr':'union';
+  if(MTERR[f])return 'terr';return 'union'}
+let MAPD=null,mapLoading=false,mapT=1861.28,mapDocs=false,mapVB=[0,0,975,610],mapPlay=null,mapHL=null;
+function mapLoad(){if(MAPD||mapLoading)return;mapLoading=true;fetch('data/map-states.json').then(r=>r.ok?r.json():null).then(j=>{MAPD=j;mapLoading=false;if(location.hash==='#map')mapDraw();if(RD)renderReader()}).catch(()=>{mapLoading=false})}
+const MMON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mWhen=t=>{const y=Math.floor(t),m=Math.min(11,Math.floor((t-y)*12));return MMON[m]+' '+y};
+function mPoints(){return Object.keys(GEO).filter(id=>byId[id]&&(mapDocs||byId[id].t!=='doc')).map(id=>{const y=Y[id]||arYear(byId[id]);const [x,yy]=mProj(...GEO[id]);return {id,n:byId[id],y,x,yy}})}
+function mStatesSvg(t,cls){if(!MAPD)return '';return MAPD.states.map(st=>{const k=mStatus(st.f,t);return `<path class="${cls}" d="${st.d}" fill="${MKIND[k][0]}"><title>${esc(st.n)}: ${esc(MKIND[k][1])}</title></path>`}).join('')}
+function mapSvgInner(){const t=mapT,P=mPoints().filter(p=>p.y&&p.y<=t+0.02);
+  return `<g id="mstates">${mStatesSvg(t,'st')}</g><g id="mmarks">${P.sort((a,b)=>a.y-b.y).map(p=>{const recent=t-p.y<0.75;const col=p.n.t==='doc'?'#d1a53a':'#7a1f12';
+    return `<g class="mk${recent?'':' old'}${mapHL===p.id?' hl':''}" data-mk="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n.n)}, ${esc(p.n.d||'')}" transform="translate(${p.x.toFixed(1)},${p.yy.toFixed(1)})"><circle r="${recent?7:5}" fill="${col}"></circle></g>`}).join('')}</g>`}
+function mapListHtml(){const t=mapT,P=mPoints().filter(p=>p.y&&Math.abs(p.y-t)<=0.5).sort((a,b)=>a.y-b.y);
+  return P.length?`<ol>${P.map(p=>`<li><button data-mk="${p.id}">${dot(p.n.t)}${esc(p.n.n)}<small>${esc(p.n.d||'')}</small></button></li>`).join('')}</ol>`:'<p class="small mut">Nothing on the map within six months of this date. Move the slider, or turn on primary sources.</p>'}
+function mapCounts(){if(!MAPD)return '';const c={};for(const st of MAPD.states){const k=mStatus(st.f,mapT);c[k]=(c[k]||0)+1}
+  return ['union','csa','border','wv','unrecon','readm','terr'].filter(k=>c[k]).map(k=>`${c[k]} ${{union:'Union',csa:'Confederate',border:'border',wv:'western Virginia',unrecon:'not yet readmitted',readm:'readmitted',terr:'territories'}[k]}`).join(' · ')+' (states and territories, today’s borders)'}
+const MJUMP=[['1860.9','Election of 1860'],['1861.15','Secession winter'],['1861.29','Fort Sumter'],['1862.71','Antietam'],['1863.01','Emancipation'],['1863.51','Gettysburg & Vicksburg'],['1864.9','March to the Sea'],['1865.28','Appomattox'],['1868.55','Readmission begins'],['1870.6','All readmitted'],['1877.3','End of Reconstruction']];
+function viewMap(){mapLoad();
+  return `<section class="band"><div class="wrap"><h1>Map</h1><p class="mut" style="max-width:72ch">Drag the slider through time to see where each state stood, from Lincoln’s election to the end of Reconstruction, and where Clio’s events happened. Select a marker to read about it. State borders are today’s; marker positions are approximate.</p>
+<div class="maptime"><button id="mplay" aria-pressed="false">▶ Play</button><span class="when" id="mwhen" aria-live="polite">${mWhen(mapT)}</span><input id="mrange" type="range" min="1860.5" max="1877.5" step="0.01" value="${mapT}" aria-label="Date shown on the map"><label class="small"><input type="checkbox" id="mdocs"${mapDocs?' checked':''}> Primary sources too</label></div>
+<div class="mapjump" role="group" aria-label="Jump to">${MJUMP.map(([t,l])=>`<button data-mjump="${t}">${l}</button>`).join('')}</div>
+<div class="mapwrap"><div><div class="mapbox" id="mapbox"><svg id="msvg" viewBox="${mapVB.join(' ')}" role="img" aria-label="Map of the United States on ${mWhen(mapT)}">${MAPD?mapSvgInner():'<text x="487" y="305" text-anchor="middle" fill="#888">Loading the map…</text>'}</svg>
+<div class="mapctl"><button data-mzoom="1" aria-label="Zoom in">+</button><button data-mzoom="-1" aria-label="Zoom out">−</button><button data-mzoom="0" aria-label="Show the whole country">⤢</button></div><div class="maptip" id="mtip" hidden></div></div>
+<p class="small mut" style="margin-top:8px">Secession dates: <a href="https://home.nps.gov/kemo/learn/historyculture/wardeclared.htm" target="_blank" rel="noopener">National Park Service</a>. Readmission: the date each former Confederate state was readmitted to representation in Congress (<a href="https://www.senate.gov/artandhistory/history/common/generic/Civil_War_AdmissionReadmission.htm" target="_blank" rel="noopener">US Senate</a>). Outlines: US Census via us-atlas, public domain.</p></div>
+<aside class="mapside"><p class="mapcount" id="mcount">${mapCounts()}</p><div class="maplegend">${['union','csa','border','wv','unrecon','readm','terr'].map(k=>`<span><i style="background:${MKIND[k][0]}"></i>${MKIND[k][1]}</span>`).join('')}<span><i style="background:#7a1f12;border-radius:50%"></i>Event</span><span><i style="background:#d1a53a;border-radius:50%"></i>Primary source</span></div>
+<h2>Within six months of <span id="mwhen2">${mWhen(mapT)}</span></h2><div id="mlist">${mapListHtml()}</div></aside></div></div></section>`}
+function mapDraw(){const sv=$('#msvg');if(!sv)return;sv.innerHTML=MAPD?mapSvgInner():'';sv.setAttribute('viewBox',mapVB.join(' '));sv.setAttribute('aria-label','Map of the United States on '+mWhen(mapT));
+  const w=$('#mwhen');if(w)w.textContent=mWhen(mapT);const w2=$('#mwhen2');if(w2)w2.textContent=mWhen(mapT);const l=$('#mlist');if(l)l.innerHTML=mapListHtml();const c=$('#mcount');if(c)c.innerHTML=mapCounts();const r=$('#mrange');if(r&&+r.value!==mapT)r.value=mapT}
+function mapSetT(t){mapT=Math.min(1877.5,Math.max(1860.5,+t));mapDraw()}
+function mapStop(){if(mapPlay){clearInterval(mapPlay);mapPlay=null}const b=$('#mplay');if(b){b.textContent='▶ Play';b.setAttribute('aria-pressed','false')}}
+function mapZoom(f,cx,cy){const [x,y,w,h]=mapVB;if(f===0){mapVB=[0,0,975,610];mapDraw();return}const nw=Math.min(975,Math.max(120,w/f)),nh=nw*610/975;
+  if(cx==null){cx=x+w/2;cy=y+h/2}mapVB=[cx-(cx-x)*nw/w,cy-(cy-y)*nh/h,nw,nh];mapClamp();$('#msvg').setAttribute('viewBox',mapVB.join(' '))}
+function mapClamp(){let [x,y,w,h]=mapVB;x=Math.min(Math.max(x,-50),975-w+50);y=Math.min(Math.max(y,-50),610-h+50);mapVB=[x,y,w,h]}
+function mapWire(){mapStop()}
+function mapFocus(id){const t=Y[id]||arYear(byId[id]);mapHL=id;mapSetT(t);if(GEO[id]){const [x,y]=mProj(...GEO[id]);const w=400,h=w*610/975;mapVB=[x-w/2,y-h/2,w,h];mapClamp();mapDraw()}}
+document.addEventListener('input',e=>{if(e.target.id==='mrange'){mapStop();mapSetT(e.target.value)}});
+document.addEventListener('change',e=>{if(e.target.id==='mdocs'){mapDocs=e.target.checked;mapDraw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mjump],[data-mzoom],#mplay,[data-mk],[data-mapgo]');if(!b)return;
+  if(b.dataset.mapgo){const id=b.dataset.mapgo;if($('#modal'))closeModal(true);if(RD&&!isDock())closeReader(true);if(location.hash!=='#map'){location.hash='#map';setTimeout(()=>mapFocus(id),50)}else mapFocus(id);return}
+  if(b.dataset.mjump){mapStop();mapHL=null;mapSetT(b.dataset.mjump);return}
+  if(b.dataset.mzoom!=null){mapZoom(+b.dataset.mzoom===0?0:+b.dataset.mzoom>0?1.6:1/1.6);return}
+  if(b.id==='mplay'){if(mapPlay){mapStop();return}if(mapT>=1877.4)mapT=1860.5;b.textContent='❚❚ Pause';b.setAttribute('aria-pressed','true');mapPlay=setInterval(()=>{if(!$('#msvg')){mapStop();return}if(mapT>=1877.5){mapStop();return}mapSetT(mapT+0.04)},90);return}
+  if(b.dataset.mk){mapHL=b.dataset.mk;openReader(b.dataset.mk);mapDraw()}});
+document.addEventListener('keydown',e=>{const m=e.target.closest&&e.target.closest('.mk');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();m.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+(()=>{let drag=null;
+  document.addEventListener('pointermove',e=>{const sv=$('#msvg');if(!sv)return;
+    if(drag){const r=sv.getBoundingClientRect(),k=mapVB[2]/r.width;mapVB=[drag.x-(e.clientX-drag.cx)*k,drag.y-(e.clientY-drag.cy)*k,mapVB[2],mapVB[3]];mapClamp();sv.setAttribute('viewBox',mapVB.join(' '));return}
+    const tip=$('#mtip'),m=e.target.closest&&e.target.closest('#msvg .mk');if(!tip)return;
+    if(m){const n=byId[m.dataset.mk],box=$('#mapbox').getBoundingClientRect();tip.hidden=false;tip.textContent=n.n+' · '+(n.d||'');tip.style.left=(e.clientX-box.left)+'px';tip.style.top=(e.clientY-box.top)+'px'}else tip.hidden=true});
+  document.addEventListener('pointerdown',e=>{const sv=e.target.closest&&e.target.closest('#msvg');if(!sv||e.target.closest('.mk'))return;drag={cx:e.clientX,cy:e.clientY,x:mapVB[0],y:mapVB[1]};sv.classList.add('drag')});
+  document.addEventListener('pointerup',()=>{if(drag){drag=null;const sv=$('#msvg');if(sv)sv.classList.remove('drag')}});
+  document.addEventListener('wheel',e=>{const sv=e.target.closest&&e.target.closest('#msvg');if(!sv)return;e.preventDefault();const r=sv.getBoundingClientRect();
+    const cx=mapVB[0]+(e.clientX-r.left)/r.width*mapVB[2],cy=mapVB[1]+(e.clientY-r.top)/r.height*mapVB[3];mapZoom(Math.exp(-e.deltaY*0.0015),cx,cy)},{passive:false});
+})();
+function miniMapHtml(id){if(!GEO[id])return '';if(!MAPD){mapLoad();return ''}const t=Y[id]||arYear(byId[id]);const [x,y]=mProj(...GEO[id]);
+  return `<figure class="minimap"><svg viewBox="0 0 975 610" role="img" aria-label="Where: ${esc(byId[id].n)}, on a map of the states as they stood in ${mWhen(t)}">${mStatesSvg(t,'')}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="none" stroke="#7a1f12" stroke-width="4"></circle><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#7a1f12"></circle></svg></figure><div class="go" style="margin:0 0 10px"><button data-mapgo="${id}">Open on the map</button></div>`}
 /* ---------- Editor: portraits, new items, connections, data check ---------- */
 const BASE={N:N.slice(),E:E.slice(),Y:{...Y},ORIG:{...ORIG},PROF:{...PROF}};
 let PORTRAIT={},EDITS=[],edDb=null,edAssets=null,edMode='loading',edTab='portraits',edMsg='';
@@ -1770,6 +1873,7 @@ function applyEdits(docs){
       const yr=+d.year;if(isFinite(yr)&&yr>1500&&yr<2100)Y[n.id]=yr;
       if(okUrl(d.url))ORIG[n.id]=[d.url,str(d.urlLabel,120)||'Read online'];
       if(s.t==='per')PROF[n.id]={role:str(d.role,200),bio:[str(d.bio)||n.s]};
+      {const la=+d.lat,lo=+d.lon;if(isFinite(la)&&isFinite(lo)&&la>24&&la<50&&lo>-125&&lo<-66)GEO[n.id]=[la,lo]}
     }
   }
   for(const d of docs){

@@ -114,25 +114,11 @@
    "source": "https://en.wikisource.org/wiki/Declaration_of_the_Immediate_Causes_Which_Induce_and_Justify_the_Secession_of_South_Carolina_from_the_Federal_Union"
   }
  },
- "d-hodges": {
-  "text": {
-   "file": "data/texts/d-hodges.txt",
-   "title": "Oregon Historical Quarterly/Volume 37/Number 1/News and Comment",
-   "source": "https://en.wikisource.org/wiki/Oregon_Historical_Quarterly%2FVolume_37%2FNumber_1%2FNews_and_Comment"
-  }
- },
  "d-second": {
   "text": {
    "file": "data/texts/d-second.txt",
    "title": "Abraham Lincoln's Second Inaugural Address",
    "source": "https://en.wikisource.org/wiki/Abraham_Lincoln's_Second_Inaugural_Address"
-  }
- },
- "d-garrison": {
-  "text": {
-   "file": "data/texts/d-garrison.txt",
-   "title": "1911 Encyclopædia Britannica/Garrison, William Lloyd",
-   "source": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FGarrison%2C_William_Lloyd"
   }
  }
 }

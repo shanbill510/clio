@@ -27,6 +27,15 @@ for (const m of html.matchAll(/['"](img\/[a-z0-9./_-]+\.(?:jpg|png|webp))['"]/gi
   if (!existsSync(m[1])) fail(`index.html points to a missing image: ${m[1]}`);
 }
 
+// 3b. data/archive.json: every scan and typed text it lists must exist.
+if (existsSync('data/archive.json')) {
+  let ar = {};
+  try { ar = JSON.parse(readFileSync('data/archive.json', 'utf8')); } catch (e) { fail(`data/archive.json is not valid JSON: ${e.message}`); }
+  for (const [doc, v] of Object.entries(ar)) {
+    for (const im of v.images || []) if (!im || !/^img\/hi\/[a-z0-9-]+\.jpg$/.test(im.file) || !existsSync(im.file)) fail(`data/archive.json ${doc}: missing or badly named scan ${im && im.file}`);
+    if (v.text && (!/^data\/texts\/[a-z0-9-]+\.txt$/.test(v.text.file) || !existsSync(v.text.file))) fail(`data/archive.json ${doc}: missing typed text ${v.text.file}`);
+  }
+}
 // 3. data/edits.json must be a valid list of known edit kinds.
 let edits = [];
 try { edits = JSON.parse(readFileSync('data/edits.json', 'utf8')); }

@@ -197,6 +197,27 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--doc);back
 .dscroll{max-height:72vh;overflow:auto;background:#1d1a16;border-radius:8px;text-align:center}
 .dscroll img{max-width:100%;display:inline-block;cursor:zoom-in}
 .dscroll.z img{max-width:none;width:220%;cursor:zoom-out}
+.lb{position:fixed;inset:0;z-index:90;background:#0e0d0c;color:#eee;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) auto}
+.lbbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:#1b1916;border-bottom:1px solid #333}
+.lbbar h2{font-size:15px;margin:0 10px 0 0;flex:1 1 220px;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbbar button,.lbbar a{background:#2b2824;color:#f3efe6;border:1px solid #4a453e;border-radius:6px;min-height:38px;min-width:38px;padding:0 10px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.lbbar button:hover,.lbbar a:hover{background:#3a362f}.lbbar button[aria-pressed="true"]{background:#f3efe6;color:#111}
+.lbbar button[disabled]{opacity:.4;cursor:default}.lbbar .lbz{min-width:52px;justify-content:center;font-variant-numeric:tabular-nums;font-size:13px;color:#ccc}
+.lbstage{position:relative;overflow:hidden;cursor:grab;touch-action:none;outline:none}
+.lbstage:focus-visible{box-shadow:inset 0 0 0 3px #f2c14e}.lbstage.drag{cursor:grabbing}
+.lbstage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;image-rendering:auto}
+.lbstage.enh img{filter:grayscale(1) contrast(1.6) brightness(1.08)}
+.lbstage.inv img{filter:grayscale(1) invert(1) contrast(1.4)}
+.lbcap{position:absolute;left:12px;bottom:10px;right:12px;font-size:13px;color:#ddd;text-shadow:0 1px 3px #000;pointer-events:none}
+.lbload{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#000a;padding:4px 10px;border-radius:12px;font-size:13px}
+.lbtext{width:min(460px,42vw);background:#f7f3ea;color:#1a1814;overflow:auto;padding:18px 22px;border-left:1px solid #333}
+.lbtext h3{margin:0 0 4px;font-size:18px}.lbtext .small{color:#5c564c}
+.lbtext pre{white-space:pre-wrap;font:inherit;font-family:Georgia,'Times New Roman',serif;line-height:1.65;margin:12px 0}
+.lbtext .tctl{display:flex;gap:6px;margin:8px 0}.lbtext .tctl button{min-height:34px}
+@media(max-width:760px){.lbbar [data-lbone]{display:none}.lbbar h2{flex-basis:100%}.lb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}.lbtext{width:auto;max-height:45vh;border-left:0;border-top:1px solid #333}}
+.dtxt{margin:14px 0 0;border:1px solid var(--line,#ddd);border-radius:8px;padding:0 14px}
+.dtxt summary{cursor:pointer;padding:12px 0;font-weight:600}.dtxt pre{white-space:pre-wrap;font:inherit;font-family:Georgia,serif;line-height:1.65;max-height:60vh;overflow:auto;margin:0 0 14px}
+.picbtn{all:unset;cursor:zoom-in;border-radius:50%;display:inline-flex}.picbtn:focus-visible{outline:3px solid var(--acc,#b5452b);outline-offset:3px}
 .dctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
 .dctl button{min-height:40px}.dctl button[disabled]{opacity:.4;cursor:default}
 .dtext h1{font-size:clamp(26px,3vw,36px);margin:6px 0 10px}
@@ -878,7 +899,7 @@ function profileHtml(id){
   const books=L.filter(([o])=>byId[o].t==='book').map(([o])=>byId[o]);
   const arts=L.filter(([o])=>byId[o].t==='art').map(([o])=>byId[o]);
   const evs=L.filter(([o])=>byId[o].t==='evt').map(([o,l])=>[byId[o],l]).sort((a,b)=>(Y[a[0].id]||0)-(Y[b[0].id]||0));
-  return `<div class="ptop hhead">${avatar(id,n.n,'per')}<div><span class="type">${dot('per')}Person of history · ${esc(n.d)}</span><h1>${esc(n.n)}</h1>${p.role?`<p class="prole">${esc(p.role)}</p>`:''}</div></div>${pcredit(id)}
+  return `<div class="ptop hhead">${picBtn(id,n.n,avatar(id,n.n,'per'))}<div><span class="type">${dot('per')}Person of history · ${esc(n.d)}</span><h1>${esc(n.n)}</h1>${p.role?`<p class="prole">${esc(p.role)}</p>`:''}</div></div>${pcredit(id)}
 <div class="pgrid"><div>${(F=>F.body+F.notes)(fnRender(withAdds((p.bio||[n.s]).map((t,i)=>({html:esc(t),key:p.bio?id+':'+i:null})),id),{uid:'d'}))}
 ${p.debate?`<div class="pdebate"><b>How historians see ${esc(n.n.split(' ').pop())}</b><p>${esc(p.debate)}</p></div>`:''}
 ${words.length?`<h2 class="ph2">In their own words</h2>${words.map(d=>`<div class="pword">${thumbHtml(d.id,'sm')}<div><span class="when">${esc(d.d)}</span><b>${esc(d.n)}</b>${d.q?`<blockquote>“${esc(d.q)}”</blockquote>`:''}<button class="lnk" data-doc="${d.id}">Read the source</button></div></div>`).join('')}`:''}
@@ -892,7 +913,7 @@ function historianHtml(hid){
   const h=HIST[hid];
   const links=[...new Set(h.books.flatMap(b=>nb(b).map(x=>x[0])))].map(o=>byId[o]).filter(o=>o.t!=='book');
   const f=HPROF[hid]||{};const li=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-  return `${pcredit('h:'+hid)?'':''}<div class="ptop hhead">${avatar('h:'+hid,h.n,'')}<div><span class="type">${dot('book')}Historian${h.d?' · '+esc(h.d):''}</span><h1>${esc(h.n)}</h1><p class="prole">${esc(h.role)}</p></div></div>
+  return `${pcredit('h:'+hid)?'':''}<div class="ptop hhead">${picBtn('h:'+hid,h.n,avatar('h:'+hid,h.n,''))}<div><span class="type">${dot('book')}Historian${h.d?' · '+esc(h.d):''}</span><h1>${esc(h.n)}</h1><p class="prole">${esc(h.role)}</p></div></div>
 ${pcredit('h:'+hid)}<dl class="hfacts">${f.born?`<div><dt>Born</dt><dd>${esc(f.born)}</dd></div>`:''}<div><dt>Education</dt><dd>${li(f.edu)}</dd></div><div><dt>Positions</dt><dd>${li(f.posts)}</dd></div>${f.honors&&f.honors.length?`<div><dt>Honours</dt><dd>${li(f.honors)}</dd></div>`:''}<div><dt>Field</dt><dd>${esc(f.field||'')}</dd></div></dl>
 <div class="pgrid"><div>${h.bio.map(t=>`<p>${esc(t)}</p>`).join('')}
 <h2 class="ph2">Their work on Clio</h2>${h.books.map(b=>{const k=byId[b];return`<div class="pbook"><b>${esc(k.n)}</b><p>${esc(k.s)}</p><button class="lnk" data-tl="${b}">See what it connects to on the timeline</button><div class="readl">${readBtns(b,'')}</div></div>`}).join('')}${h.other?`<h2 class="ph2">Other books</h2><ul class="oworks">${h.other.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>
@@ -903,13 +924,14 @@ ${coHist(hid).length?`<h2 class="ph2">Worked with</h2><div class="rel">${coHist(
 function docHtml(id){
   const n=byId[id],im=IMG[id]||[],pg=Math.min(docPage,Math.max(im.length-1,0));
   const auth=E.find(([a,b,l])=>b===id&&byId[a].t==='per'&&/wrote|delivered|issued|dictated|published/.test(l));
-  return `<div class="dview${im.length?'':' noimg'}">${im.length?`<div class="dimg"><div class="dscroll" id="dscroll"><img src="${im[pg][0]}" alt="Scan of the original: ${esc(n.n)}, ${esc(im[pg][1])}" id="dimg"></div>
-<div class="dctl"><button data-zoom>Zoom</button>${im.length>1?`<button data-pg="-1" ${pg===0?'disabled':''}>Previous page</button><span class="small">${esc(im[pg][1])}</span><button data-pg="1" ${pg===im.length-1?'disabled':''}>Next page</button>`:`<span class="small">${esc(im[pg][1])}</span>`}</div>
-<p class="small mut">Image: ${esc(im[pg][2])}</p></div>`:''}
+  return `<div class="dview${im.length?'':' noimg'}">${im.length?`<div class="dimg"><div class="dscroll" id="dscroll"><img src="${(hiFor(id)[pg]||{}).file||im[pg][0]}" alt="Scan of the original: ${esc(n.n)}, ${esc(im[pg][1])}${hasText(id)?'. A typed text is below.':''}" id="dimg" data-lb="${id}" data-lbpg="${pg}"></div>
+<div class="dctl"><button data-lb="${id}" data-lbpg="${pg}">Full screen and zoom</button>${hasText(id)?`<button data-lb="${id}" data-lbpg="${pg}" data-lbt>Read the text</button>`:''}${im.length>1?`<button data-pg="-1" ${pg===0?'disabled':''}>Previous page</button><span class="small">${esc(im[pg][1])}</span><button data-pg="1" ${pg===im.length-1?'disabled':''}>Next page</button>`:`<span class="small">${esc(im[pg][1])}</span>`}</div>
+<p class="small mut">Image: ${esc(im[pg][2])}${hiFor(id).some(x=>x.hi)?` · <a href="${esc(hiFor(id)[pg]&&hiFor(id)[pg].src||'')}" target="_blank" rel="noopener">full-resolution original</a>`:''}</p></div>`:''}
 <div class="dtext"><span class="type">${dot('doc')}Primary source · ${esc(n.d)}${n.v?' · '+VOICES[n.v]:''}</span><h1>${esc(n.n)}</h1>
 ${n.q?`<blockquote>“${esc(n.q)}”</blockquote>`:''}<p>${esc(n.s)}</p>
 <dl class="meta"><dt>Author</dt><dd>${esc(n.au)}</dd><dt>Place</dt><dd>${esc(n.pl)}</dd><dt>Original</dt><dd>${esc(n.repo)}</dd><dt>Rights</dt><dd>Public domain</dd></dl>
 <div class="go">${readBtns(id)}${auth?`<button data-prof="${auth[0]}">About ${esc(byId[auth[0]].n)}</button>`:''}<button data-tl="${id}">Show on the timeline</button>${saveBtn(id)}</div>
+${hasText(id)?`<details class="dtxt" data-dtxt="${id}"><summary>Read the full text (typed)</summary><pre>Loading…</pre></details>`:''}
 ${im.length?'':'<p class="small mut">No scan of this document is in Clio yet. Use the archive link above to see the original.</p>'}</div></div>`;
 }
 
@@ -1280,7 +1302,7 @@ function renderReader(focus){
   el.innerHTML=`<div class="dhd"><div class="dtop"><div class="dnav"><button data-rback aria-label="${RD.i?'Back to '+esc(keyName(RD.stack[RD.i-1])):'Back (nothing earlier)'}" title="${RD.i?'Back to '+esc(keyName(RD.stack[RD.i-1])):'Nothing earlier yet'}" ${RD.i?'':'disabled'}>‹</button><button data-rfwd aria-label="${RD.i<RD.stack.length-1?'Forward to '+esc(keyName(RD.stack[RD.i+1])):'Forward (nothing later)'}" title="${RD.i<RD.stack.length-1?'Forward to '+esc(keyName(RD.stack[RD.i+1])):'Nothing later yet'}" ${RD.i<RD.stack.length-1?'':'disabled'}>›</button></div>
 <span class="type">${dot(P.t)}${P.kind}${P.dates?' · '+esc(P.dates):''}${byId[key]&&byId[key].ed?' · added in the Editor':''}</span><button data-dclose aria-label="Close the reader">Close</button></div>
 ${trail.length>1?`<nav class="trail" aria-label="Your trail">${lo?'<span>…</span>':''}${trail.map((k,j)=>j===trail.length-1?`<span aria-current="true">${esc(keyName(k))}</span>`:`<button data-rgo="${lo+j}">${esc(keyName(k))}</button><span aria-hidden="true">›</span>`).join('')}</nav>`:''}
-<div class="dname">${P.mono!==undefined?avatar(key,P.name,'md '+P.mono):''}<div><h2 tabindex="-1">${esc(P.name)}</h2>${P.role?`<p class="prole">${esc(P.role)}</p>`:''}</div></div>${pcredit(key)}
+<div class="dname">${P.mono!==undefined?picBtn(key,P.name,avatar(key,P.name,'md '+P.mono)):''}<div><h2 tabindex="-1">${esc(P.name)}</h2>${P.role?`<p class="prole">${esc(P.role)}</p>`:''}</div></div>${pcredit(key)}
 ${P.tabs.length>1?`<div class="dtabs" role="tablist">${P.tabs.map(([k,l])=>`<button role="tab" aria-selected="${k===RD.tab}" data-dtab="${k}">${l}</button>`).join('')}</div>`:''}</div>
 <div class="dbody" role="tabpanel">${cur[2]}</div><div class="dft">${P.foot||''}${key.startsWith('h:')?'':`<div class="dtools">${['art','doc'].includes((byId[key]||{}).t)?'':saveBtn(key)}<button data-share="${key}">Copy link</button><button data-cite="${key}">Cite</button>${REPO&&byId[key]?`<a class="btn" href="${esc(issueUrl('correction.yml','Correction: '+byId[key].n,{details:'Page: '+linkFor(key)+'\n\n'}))}" target="_blank" rel="noopener">Report a problem</a>`:''}${['art','evt','per'].includes((byId[key]||{}).t)?`<button data-present="${key}">Present</button>`:''}</div>`}</div>`;
   el.querySelector('.dbody').scrollTop=0;
@@ -1554,7 +1576,85 @@ document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.datas
 document.addEventListener('input',e=>{if(e.target.id==='gq')gsShow();if(e.target.id==='bq'){bq=e.target.value.trim();refreshBrowse()}});
 document.addEventListener('focusin',e=>{if(e.target.id==='gq'&&e.target.value.trim())gsShow()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#modal'))closeModal();else if($('#gres')&&!$('#gres').hidden){gsHide();$('#gq').focus()}else if(RD)closeReader()});
-document.addEventListener('click',e=>{if(e.target.id==='dimg'){const sc=$('#dscroll');sc.classList.toggle('z');const zb=$('[data-zoom]');if(zb)zb.textContent=sc.classList.contains('z')?'Fit to window':'Zoom'}});
+
+/* ---------- Reading room: full-screen viewer with zoom, pan, enhance and typed text ---------- */
+let ARCH={};const TXT={};
+fetch('data/archive.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==='object'){ARCH=j;const sh=$('#modal .sheet [data-tl]');if(sh&&$('#modal .dview'))refreshDoc()}}).catch(()=>{});
+function hasText(id){const t=ARCH[id]&&ARCH[id].text;return !!(t&&typeof t.file==='string'&&/^data\/texts\/[a-z0-9-]+\.txt$/.test(t.file))}
+function hiFor(id){const lo=IMG[id]||[],hi=(ARCH[id]&&Array.isArray(ARCH[id].images))?ARCH[id].images:[];
+  const okF=f=>typeof f==='string'&&/^img\/hi\/[a-z0-9-]+\.jpg$/.test(f);
+  const n=Math.max(lo.length,hi.filter(x=>x&&okF(x.file)).length);const out=[];
+  for(let i=0;i<n;i++){const h=hi[i]&&okF(hi[i].file)?hi[i]:null,l=lo[i];
+    out.push({label:(h&&h.label)||(l&&l[1])||`Page ${i+1}`,credit:h?`${h.license||'Public domain'} · Wikimedia Commons`:(l&&l[2])||'',hi:!!h,src:h&&okUrl(h.source)?h.source:'',file:h?h.file:l?l[0]:''})}
+  return out.filter(x=>x.file)}
+function loadText(id){if(TXT[id])return TXT[id];const f=ARCH[id].text.file;TXT[id]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.text()});TXT[id].catch(()=>{delete TXT[id]});return TXT[id]}
+function refreshDoc(){const sh=$('#modal .sheet');if(!sh)return;const t=sh.querySelector('.dview [data-tl]');if(t)sh.innerHTML='<button class="mx" data-mclose aria-label="Close">Close</button>'+docHtml(t.dataset.tl)}
+function picBtn(key,name,html){const p=PORTRAIT[key];return p?`<button class="picbtn" data-lbp="${esc(key)}" aria-label="Enlarge the portrait of ${esc(name)}">${html}</button>`:html}
+document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.open||!d.dataset.dtxt)return;const pre=d.querySelector('pre');
+  loadText(d.dataset.dtxt).then(t=>{pre.textContent=t}).catch(()=>{pre.textContent='The typed text could not be loaded. Use the archive link above.'})},true);
+
+let LB=null;
+function lbOpen(o){lbClose(true);LB={...o,pg:o.pg||0,z:1,x:0,y:0,fit:1,mode:'',text:!!o.text,fs:+(localStorage.getItem('clio-lbfs')||17)||17,ret:document.activeElement};
+  const el=document.createElement('div');el.className='lb';el.id='lb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Image viewer: '+o.title);
+  document.body.appendChild(el);document.body.style.overflow='hidden';lbRender();setTimeout(()=>{const s=$('#lbstage');if(s)s.focus()},30)}
+function lbClose(silent){const el=$('#lb');if(!el)return;el.remove();if(!$('#modal'))document.body.style.overflow='';const r=LB&&LB.ret;LB=null;if(!silent&&r&&document.contains(r))r.focus()}
+function lbRender(){const el=$('#lb');if(!el||!LB)return;const P=LB.pages[LB.pg],many=LB.pages.length>1;
+  el.innerHTML=`<div class="lbbar"><h2>${esc(LB.title)}${many?` · ${esc(P.label)}`:''}</h2>
+${many?`<button data-lbgo="-1" ${LB.pg===0?'disabled':''} aria-label="Previous page">‹ Page</button><button data-lbgo="1" ${LB.pg===LB.pages.length-1?'disabled':''} aria-label="Next page">Page ›</button>`:''}
+<button data-lbzoom="-1" aria-label="Zoom out">−</button><span class="lbz" aria-live="polite" id="lbz"></span><button data-lbzoom="1" aria-label="Zoom in">+</button>
+<button data-lbfit>Fit</button><button data-lbone title="Show at full size">100%</button>
+${LB.doc?`<button data-lbmode="enh" aria-pressed="${LB.mode==='enh'}" title="Raise the contrast of faded ink">Sharpen ink</button><button data-lbmode="inv" aria-pressed="${LB.mode==='inv'}" title="Light text on dark">Invert</button>`:''}
+${LB.doc?`<button data-lbtext aria-pressed="${LB.text}">${hasText(LB.doc)?'Typed text':'About this page'}</button>`:''}
+${P.src?`<a href="${esc(P.src)}" target="_blank" rel="noopener">Original ↗</a>`:''}
+<button data-lbclose aria-label="Close the viewer">Close ✕</button></div>
+<div class="lbstage${LB.mode?' '+LB.mode:''}" id="lbstage" tabindex="0" aria-label="${esc(P.alt||LB.title)}. Drag or use the arrow keys to move, plus and minus to zoom, 0 to fit${many?', Page Up and Page Down to turn pages':''}."><img id="lbimg" alt="${esc(P.alt||LB.title)}" src="${esc(P.file)}"><span class="lbload" id="lbload">Loading the image…</span><p class="lbcap">${esc(P.credit||'')}</p></div>
+${LB.text&&LB.doc?`<aside class="lbtext" aria-label="Typed text">${lbTextHtml()}</aside>`:''}`;
+  const img=$('#lbimg');const done=()=>{const l=$('#lbload');if(l)l.remove();lbFit()};if(img.complete&&img.naturalWidth)done();else{img.onload=done;img.onerror=()=>{const l=$('#lbload');if(l)l.textContent='The image could not be loaded.'}}
+  if(LB.text&&LB.doc&&hasText(LB.doc))loadText(LB.doc).then(t=>{const pre=$('#lbpre');if(pre)pre.textContent=t}).catch(()=>{const pre=$('#lbpre');if(pre)pre.textContent='The typed text could not be loaded.'})}
+function lbTextHtml(){const n=byId[LB.doc],t=ARCH[LB.doc]&&ARCH[LB.doc].text,o=ORIG[LB.doc];
+  return `<h3>${esc(n.n)}</h3><p class="small">${esc(n.d||'')}${n.au?' · '+esc(n.au):''}</p>
+${hasText(LB.doc)?`<div class="tctl"><button data-lbfs="-1" aria-label="Smaller text">A−</button><button data-lbfs="1" aria-label="Larger text">A+</button></div>
+<pre id="lbpre" style="font-size:${LB.fs}px">Loading…</pre><p class="small">Typed text: ${t.source&&okUrl(t.source)?`<a href="${esc(t.source)}" target="_blank" rel="noopener">${esc(t.title||'Wikisource')}</a>`:esc(t.title||'')} (Wikisource, public domain). Compare it with the scan; transcriptions can differ in spelling and line breaks.</p>`
+:`${n.q?`<blockquote>“${esc(n.q)}”</blockquote>`:''}<p>${esc(n.s||'')}</p><p class="small">A typed copy of the whole document is not in Clio yet.${o&&okUrl(o[0])?` <a href="${esc(o[0])}" target="_blank" rel="noopener">${esc(o[1]||'Read it online')} ↗</a>`:''}</p>`}`}
+function lbApply(){const img=$('#lbimg');if(!img||!LB)return;img.style.transform=`translate(${LB.x}px,${LB.y}px) scale(${LB.z})`;const z=$('#lbz');if(z)z.textContent=Math.round(LB.z*100)+'%'}
+function lbFit(){const st=$('#lbstage'),img=$('#lbimg');if(!st||!img||!img.naturalWidth)return;const W=st.clientWidth,H=st.clientHeight,w=img.naturalWidth,h=img.naturalHeight;
+  LB.fit=Math.min(W/w,H/h,1)*0.98;LB.z=LB.fit;LB.x=(W-w*LB.z)/2;LB.y=Math.max((H-h*LB.z)/2,0);lbApply()}
+function lbClamp(){const st=$('#lbstage'),img=$('#lbimg');if(!st||!img)return;const W=st.clientWidth,H=st.clientHeight,w=img.naturalWidth*LB.z,h=img.naturalHeight*LB.z;
+  LB.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,LB.x));LB.y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,LB.y))}
+function lbZoomAt(f,cx,cy){const st=$('#lbstage');if(!st)return;if(cx==null){cx=st.clientWidth/2;cy=st.clientHeight/2}
+  const nz=Math.min(Math.max(LB.z*f,Math.min(LB.fit,.1)),6);const k=nz/LB.z;LB.x=cx-(cx-LB.x)*k;LB.y=cy-(cy-LB.y)*k;LB.z=nz;lbClamp();lbApply()}
+function lbDoc(id,pg,text){const n=byId[id];const pages=hiFor(id).map((p,i)=>({...p,alt:`Scan of the original: ${n.n}, ${p.label}`}));if(!pages.length)return;
+  lbOpen({title:n.n,doc:id,pages,pg:Math.min(+pg||0,pages.length-1),text})}
+function lbPortrait(key){const p=PORTRAIT[key];if(!p)return;const name=key.startsWith('h:')?(HIST[key.slice(2)]||{}).n:(byId[key]||{}).n;
+  lbOpen({title:'Portrait of '+(name||''),pages:[{file:p.url,label:'',credit:[p.credit,p.rights].filter(Boolean).join(' · '),src:okUrl(p.src)?p.src:'',alt:'Portrait of '+(name||'')}]})}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-lb],[data-lbp]');if(o&&!o.closest('#lb')){e.preventDefault();e.stopPropagation();if(o.dataset.lbp)lbPortrait(o.dataset.lbp);else lbDoc(o.dataset.lb,o.dataset.lbpg,'lbt' in o.dataset);return}
+  if(!LB)return;const b=e.target.closest('#lb button');if(!b)return;const d=b.dataset;
+  if('lbclose' in d)lbClose();else if(d.lbgo){LB.pg=Math.min(Math.max(LB.pg+ +d.lbgo,0),LB.pages.length-1);lbRender()}
+  else if(d.lbzoom)lbZoomAt(+d.lbzoom>0?1.4:1/1.4);else if('lbfit' in d)lbFit();else if('lbone' in d){LB.z=1;lbZoomAt(1)}
+  else if(d.lbmode){LB.mode=LB.mode===d.lbmode?'':d.lbmode;const st=$('#lbstage');st.className='lbstage'+(LB.mode?' '+LB.mode:'');[...document.querySelectorAll('#lb [data-lbmode]')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.lbmode===LB.mode))}
+  else if('lbtext' in d){LB.text=!LB.text;const z=LB.z,x=LB.x,y=LB.y;lbRender()}
+  else if(d.lbfs){LB.fs=Math.min(Math.max(LB.fs+ +d.lbfs*2,13),30);try{localStorage.setItem('clio-lbfs',LB.fs)}catch(_){}const pre=$('#lbpre');if(pre)pre.style.fontSize=LB.fs+'px'}
+},true);
+document.addEventListener('keydown',e=>{if(!LB)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;const k=e.key;let used=true;
+  if(k==='Escape')lbClose();else if(k==='+'||k==='=')lbZoomAt(1.25);else if(k==='-'||k==='_')lbZoomAt(1/1.25);else if(k==='0')lbFit();
+  else if(k==='PageDown'||(k==='ArrowRight'&&LB.z<=LB.fit*1.01&&LB.pages.length>1)){if(LB.pg<LB.pages.length-1){LB.pg++;lbRender()}}
+  else if(k==='PageUp'||(k==='ArrowLeft'&&LB.z<=LB.fit*1.01&&LB.pages.length>1)){if(LB.pg>0){LB.pg--;lbRender()}}
+  else if(/^Arrow/.test(k)&&t&&t.id==='lbstage'){const s=60;if(k==='ArrowLeft')LB.x+=s;if(k==='ArrowRight')LB.x-=s;if(k==='ArrowUp')LB.y+=s;if(k==='ArrowDown')LB.y-=s;lbClamp();lbApply()}
+  else if(k==='Tab'){const f=[...document.querySelectorAll('#lb button:not([disabled]),#lb a,#lbstage')];if(f.length){const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){f[0].focus()}else used=false}}
+  else used=false;if(used){e.preventDefault();e.stopImmediatePropagation()}},true);
+(()=>{let drag=null;const pts=new Map();let pinch=null;
+  document.addEventListener('pointerdown',e=>{const st=e.target.closest&&e.target.closest('#lbstage');if(!st||!LB)return;st.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])};drag=null}else{drag={x:e.clientX,y:e.clientY,ox:LB.x,oy:LB.y};st.classList.add('drag')}});
+  document.addEventListener('pointermove',e=>{if(!LB||!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const st=$('#lbstage');if(!st)return;
+    if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const r=st.getBoundingClientRect();lbZoomAt(d/pinch.d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch.d=d}
+    else if(drag){LB.x=drag.ox+e.clientX-drag.x;LB.y=drag.oy+e.clientY-drag.y;lbClamp();lbApply()}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){drag=null;const st=$('#lbstage');if(st)st.classList.remove('drag')}};
+  document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+  document.addEventListener('wheel',e=>{const st=e.target.closest&&e.target.closest('#lbstage');if(!st||!LB)return;e.preventDefault();const r=st.getBoundingClientRect();lbZoomAt(Math.exp(-e.deltaY*0.0018),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  document.addEventListener('dblclick',e=>{const st=e.target.closest&&e.target.closest('#lbstage');if(!st||!LB)return;const r=st.getBoundingClientRect();if(LB.z>LB.fit*1.5)lbFit();else lbZoomAt(2.5,e.clientX-r.left,e.clientY-r.top)});
+  window.addEventListener('resize',()=>{if(LB)lbFit()});
+})();
 /* ---------- Editor: portraits, new items, connections, data check ---------- */
 const BASE={N:N.slice(),E:E.slice(),Y:{...Y},ORIG:{...ORIG},PROF:{...PROF}};
 let PORTRAIT={},EDITS=[],edDb=null,edAssets=null,edMode='loading',edTab='portraits',edMsg='';

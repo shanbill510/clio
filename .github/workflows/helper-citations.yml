@@ -46,6 +46,9 @@ jobs:
                index.html or data/edits.json, open the cited source with WebFetch and find
                the supporting passage.
             3. Do not run tools/check.mjs: the separate "Check" workflow runs it on every pull request.
+            3b. Also check that the source agrees with itself: if the same page gives different
+               figures (for example a casualty count in the text and another in a fact box), mark the
+               item Not supported and say which figures disagree.
             4. Post one comment on the pull request with `gh pr comment`. Include:
                - a short table: change, source, verdict (Supported / Not supported / Needs a person);
                - for each verdict, the passage you found, quoted in under 25 words, or what was missing;

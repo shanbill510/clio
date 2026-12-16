@@ -9,7 +9,12 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Emancipation_Proclamation,_01-01-1863_(Page_1_of_5)_(3695343876).jpg"
    }
-  ]
+  ],
+  "text": {
+   "file": "data/texts/d-emanc.txt",
+   "title": "Proclamation 95 (1863)",
+   "source": "https://en.wikisource.org/wiki/Proclamation_95_(1863)"
+  }
  },
  "d-13": {
   "images": [
@@ -119,6 +124,13 @@
    "file": "data/texts/d-second.txt",
    "title": "Abraham Lincoln's Second Inaugural Address",
    "source": "https://en.wikisource.org/wiki/Abraham_Lincoln's_Second_Inaugural_Address"
+  }
+ },
+ "d-hodges": {
+  "text": {
+   "file": "data/texts/d-hodges.txt",
+   "title": "Letter to A. G. Hodges",
+   "source": "https://en.wikisource.org/wiki/Letter_to_A._G._Hodges"
   }
  }
 }

@@ -436,5 +436,87 @@
   "kind": "link",
   "label": "led to the arrival at Chattanooga of",
   "to": "grant"
+ },
+ {
+  "_id": "ref-r-ed-2manassas-abt",
+  "kind": "ref",
+  "id": "r-ed-2manassas-abt",
+  "ref": {
+   "t": "web",
+   "title": "Second Manassas",
+   "by": "American Battlefield Trust",
+   "site": "American Battlefield Trust",
+   "year": "",
+   "url": "https://www.battlefields.org/learn/civil-war/battles/second-manassas",
+   "excerpt": "Aug 28 - 30, 1862 … Confederate Victory … Jackson’s forces complete a remarkable 55-mile march … Lee and Longstreet seize the initiative and launch a massive counterattack against the Union left. … Despite heavy Confederate casualties, Second Manassas is a decisive victory for the Rebels. … The human toll was greater, with almost 14,000 Union and more than 8,000 Confederate casualties."
+  }
+ },
+ {
+  "_id": "item-ed-second-manassas",
+  "kind": "item",
+  "node": {
+   "id": "ed-second-manassas",
+   "t": "evt",
+   "n": "Second Battle of Manassas (Second Bull Run)",
+   "d": "28–30 Aug 1862",
+   "s": "A Confederate victory in Virginia, ending with a large Confederate counterattack against the Union left."
+  },
+  "year": 1862.66,
+  "url": "https://www.battlefields.org/learn/civil-war/battles/second-manassas",
+  "urlLabel": "Second Manassas at the American Battlefield Trust"
+ },
+ {
+  "_id": "add-second-manassas-1",
+  "kind": "addition",
+  "target": "ed-second-manassas",
+  "text": "Jackson's force completed a 55-mile march.",
+  "refs": [
+   "r-ed-2manassas-abt"
+  ],
+  "quote": "Jackson’s forces complete a remarkable 55-mile march"
+ },
+ {
+  "_id": "add-second-manassas-2",
+  "kind": "addition",
+  "target": "ed-second-manassas",
+  "text": "Lee and Longstreet then launched a large counterattack against the Union left.",
+  "refs": [
+   "r-ed-2manassas-abt"
+  ],
+  "quote": "Lee and Longstreet seize the initiative and launch a massive counterattack against the Union left."
+ },
+ {
+  "_id": "add-second-manassas-3",
+  "kind": "addition",
+  "target": "ed-second-manassas",
+  "text": "The battle was a Confederate victory, won despite heavy Confederate losses.",
+  "refs": [
+   "r-ed-2manassas-abt"
+  ],
+  "quote": "Despite heavy Confederate casualties, Second Manassas is a decisive victory for the Rebels."
+ },
+ {
+  "_id": "add-second-manassas-4",
+  "kind": "addition",
+  "target": "ed-second-manassas",
+  "text": "Casualties were almost 14,000 Union and more than 8,000 Confederate.",
+  "refs": [
+   "r-ed-2manassas-abt"
+  ],
+  "quote": "The human toll was greater, with almost 14,000 Union and more than 8,000 Confederate casualties."
+ },
+ {
+  "_id": "link-ed-second-manassas--lee",
+  "kind": "link",
+  "from": "lee",
+  "to": "ed-second-manassas",
+  "label": "commanded the Confederates at"
+ },
+ {
+  "_id": "link-ed-second-manassas--antietam",
+  "kind": "link",
+  "from": "ed-second-manassas",
+  "to": "antietam",
+  "label": "came shortly before"
  }
 ]

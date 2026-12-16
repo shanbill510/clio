@@ -448,7 +448,7 @@
    "site": "American Battlefield Trust",
    "year": "",
    "url": "https://www.battlefields.org/learn/civil-war/battles/second-manassas",
-   "excerpt": "Aug 28 - 30, 1862 … Confederate Victory … Jackson’s forces complete a remarkable 55-mile march … Lee and Longstreet seize the initiative and launch a massive counterattack against the Union left. … Despite heavy Confederate casualties, Second Manassas is a decisive victory for the Rebels. … The human toll was greater, with almost 14,000 Union and more than 8,000 Confederate casualties."
+   "excerpt": "Aug 28 - 30, 1862 … Confederate Victory … Jackson’s forces complete a remarkable 55-mile march … Lee and Longstreet seize the initiative and launch a massive counterattack against the Union left. … Despite heavy Confederate casualties, Second Manassas is a decisive victory for the Rebels."
   }
  },
  {
@@ -494,23 +494,6 @@
    "r-ed-2manassas-abt"
   ],
   "quote": "Despite heavy Confederate casualties, Second Manassas is a decisive victory for the Rebels."
- },
- {
-  "_id": "add-second-manassas-4",
-  "kind": "addition",
-  "target": "ed-second-manassas",
-  "text": "Casualties were almost 14,000 Union and more than 8,000 Confederate.",
-  "refs": [
-   "r-ed-2manassas-abt"
-  ],
-  "quote": "The human toll was greater, with almost 14,000 Union and more than 8,000 Confederate casualties."
- },
- {
-  "_id": "link-ed-second-manassas--lee",
-  "kind": "link",
-  "from": "lee",
-  "to": "ed-second-manassas",
-  "label": "commanded the Confederates at"
  },
  {
   "_id": "link-ed-second-manassas--antietam",

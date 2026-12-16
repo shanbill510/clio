@@ -309,5 +309,132 @@
    "url": "https://www.battlefields.org/learn/civil-war/battles/fort-sumter",
    "year": ""
   }
+ },
+ {
+  "_id": "ref-r-ed-chickamauga-bft",
+  "id": "r-ed-chickamauga-bft",
+  "kind": "ref",
+  "ref": {
+   "by": "American Battlefield Trust",
+   "excerpt": "After two days of fierce fighting, the Rebels broke through Union lines and forced the Federals into a siege at Chattanooga. Chickamauga was the second bloodiest battle of the Civil War, ranking only behind Gettysburg, and was by far the deadliest battle in the Western Theater. On the morning of the September 18, with renewed confidence that Chattanooga could pass once again into Confederate hands, Bragg marches his army to the west bank of Chickamauga Creek, hoping to wedge his troops between Chattanooga and the Federal army. About an hour later, Rosecrans, believing a gap exists in his line, orders Brig. Gen. Thomas Wood’s division to fill it. Wood, however, knows that the order is a mistake; no such gap exists in the Federal line, and moving his division would open a large swath in the Union position. Longstreet’s men hammer through the gap that Wood had created, and Union resistance at the southern end of the battlefield evaporates as Federal troops, including Rosecrans himself, are pushed off the field.",
+   "site": "battlefields.org",
+   "t": "web",
+   "title": "Chickamauga: battle facts and summary",
+   "url": "https://www.battlefields.org/learn/civil-war/battles/chickamauga",
+   "year": ""
+  }
+ },
+ {
+  "_id": "ref-r-ed-chickamauga-nps",
+  "id": "r-ed-chickamauga-nps",
+  "kind": "ref",
+  "ref": {
+   "by": "National Park Service",
+   "excerpt": "Fighting begins when Confederates attack Union fortifications on the battlefield’s northern end. This forces Rosecrans to shift troops, accidentally creating a gap in the center of his line. By chance, Confederates swarm through, sweeping away Rosecrans. Retreating Union soldiers led by General George Thomas make a heroic stand on Horseshoe Ridge, but only darkness saves their army.",
+   "site": "nps.gov",
+   "t": "web",
+   "title": "The Battle of Chickamauga",
+   "url": "https://www.nps.gov/chch/learn/historyculture/battle-of-chickamauga.htm",
+   "year": ""
+  }
+ },
+ {
+  "_id": "ref-r-ed-chickamauga-nge",
+  "id": "r-ed-chickamauga-nge",
+  "kind": "ref",
+  "ref": {
+   "by": "Keith S. Bohannon, University of West Georgia",
+   "excerpt": "Chickamauga was an extremely costly battle for both armies. Rosecrans lost more than 16,000 men killed, wounded, and missing, while Bragg’s army of roughly 68,000 men sustained more than 18,000 casualties.",
+   "site": "New Georgia Encyclopedia",
+   "t": "web",
+   "title": "Battle of Chickamauga",
+   "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/battle-of-chickamauga/",
+   "year": ""
+  }
+ },
+ {
+  "_id": "item-ed-chickamauga",
+  "kind": "item",
+  "node": {
+   "d": "18–20 Sep 1863",
+   "id": "ed-chickamauga",
+   "n": "Battle of Chickamauga",
+   "s": "A Confederate victory in northwest Georgia that led to the siege of Chattanooga.",
+   "t": "evt"
+  },
+  "url": "https://www.battlefields.org/learn/civil-war/battles/chickamauga",
+  "urlLabel": "Battle page at the American Battlefield Trust",
+  "year": 1863.72
+ },
+ {
+  "_id": "add-chickamauga-1",
+  "kind": "addition",
+  "quote": "Bragg marches his army to the west bank of Chickamauga Creek, hoping to wedge his troops between Chattanooga and the Federal army",
+  "refs": [
+   "r-ed-chickamauga-bft"
+  ],
+  "target": "ed-chickamauga",
+  "text": "On 18 September 1863 Confederate General Braxton Bragg marched his army to the west bank of Chickamauga Creek, hoping to wedge his troops between Chattanooga and the Union army."
+ },
+ {
+  "_id": "add-chickamauga-2",
+  "kind": "addition",
+  "quote": "Rosecrans, believing a gap exists in his line, orders Brig. Gen. Thomas Wood’s division to fill it",
+  "refs": [
+   "r-ed-chickamauga-bft"
+  ],
+  "target": "ed-chickamauga",
+  "text": "On 20 September, Union General William Rosecrans believed there was a gap in his line and ordered Thomas Wood's division to fill it, although no such gap existed."
+ },
+ {
+  "_id": "add-chickamauga-3",
+  "kind": "addition",
+  "quote": "Longstreet’s men hammer through the gap that Wood had created",
+  "refs": [
+   "r-ed-chickamauga-bft"
+  ],
+  "target": "ed-chickamauga",
+  "text": "Wood's move opened a real gap, and Confederate troops under James Longstreet broke through it and pushed Rosecrans and part of the Union army off the field."
+ },
+ {
+  "_id": "add-chickamauga-4",
+  "kind": "addition",
+  "quote": "Retreating Union soldiers led by General George Thomas make a heroic stand on Horseshoe Ridge, but only darkness saves their army.",
+  "refs": [
+   "r-ed-chickamauga-nps"
+  ],
+  "target": "ed-chickamauga",
+  "text": "Union troops led by George Thomas made a stand on Horseshoe Ridge, and only nightfall saved the army."
+ },
+ {
+  "_id": "add-chickamauga-5",
+  "kind": "addition",
+  "quote": "Rosecrans lost more than 16,000 men killed, wounded, and missing, while Bragg’s army of roughly 68,000 men sustained more than 18,000 casualties.",
+  "refs": [
+   "r-ed-chickamauga-nge"
+  ],
+  "target": "ed-chickamauga",
+  "text": "Rosecrans lost more than 16,000 men killed, wounded and missing, and Bragg's army lost more than 18,000."
+ },
+ {
+  "_id": "link-ed-chickamauga--chattanooga",
+  "from": "ed-chickamauga",
+  "kind": "link",
+  "label": "led to the siege of",
+  "to": "chattanooga"
+ },
+ {
+  "_id": "link-ed-chickamauga--gettysburg",
+  "from": "ed-chickamauga",
+  "kind": "link",
+  "label": "was the second bloodiest battle, after",
+  "to": "gettysburg"
+ },
+ {
+  "_id": "link-ed-chickamauga--grant",
+  "from": "ed-chickamauga",
+  "kind": "link",
+  "label": "led to the arrival at Chattanooga of",
+  "to": "grant"
  }
 ]

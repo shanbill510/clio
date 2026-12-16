@@ -1,0 +1,53 @@
+[
+  {
+    "doc": "d-emanc",
+    "images": [{ "commons": "File:Emancipation Proclamation, 01-01-1863 (Page 1 of 5) (3695343876).jpg", "label": "Page 1 of 5, the signed original" }],
+    "text": { "wikisource": "Emancipation Proclamation" }
+  },
+  {
+    "doc": "d-13",
+    "images": [{ "commons": "File:13th Amendment Pg1of1 AC.jpg", "label": "Joint resolution of Congress, signed by Lincoln on 1 February 1865" }],
+    "text": { "wikisource": "13th Amendment to the United States Constitution" }
+  },
+  {
+    "doc": "d-14",
+    "images": [
+      { "commons": "File:14th Amendment Pg1of2 AC.jpg", "label": "Joint resolution of Congress, page 1 of 2" },
+      { "commons": "File:14th Amendment Pg2of2 AC.jpg", "label": "Joint resolution of Congress, page 2 of 2" }
+    ],
+    "text": { "wikisource": "14th Amendment to the United States Constitution" }
+  },
+  {
+    "doc": "d-15",
+    "images": [{ "commons": "File:15th Amendment Pg1of1 AC.jpg", "label": "Joint resolution of Congress" }],
+    "text": { "wikisource": "15th Amendment to the United States Constitution" }
+  },
+  {
+    "doc": "d-mercury",
+    "images": [{ "commons": "File:Charleston Mercury Secession Broadside, 1860.jpg", "label": "The broadside of 20 December 1860" }]
+  },
+  {
+    "doc": "d-gaddr",
+    "images": [
+      { "commons": "File:Gettysburg Address- Nicolay Copy, 1863 WDL9590.pdf", "page": 1, "label": "The “Nicolay copy,” page 1" },
+      { "commons": "File:Gettysburg Address- Nicolay Copy, 1863 WDL9590.pdf", "page": 2, "label": "The “Nicolay copy,” page 2" }
+    ],
+    "text": { "wikisource": "Gettysburg Address (Nicolay draft)", "search": "Gettysburg Address Nicolay draft" }
+  },
+  {
+    "doc": "d-sc",
+    "text": { "wikisource": "Declaration of the Immediate Causes Which Induce and Justify the Secession of South Carolina from the Federal Union" }
+  },
+  {
+    "doc": "d-hodges",
+    "text": { "wikisource": "Letter to Albert G. Hodges", "search": "Lincoln letter to Albert G. Hodges 1864" }
+  },
+  {
+    "doc": "d-second",
+    "text": { "wikisource": "Abraham Lincoln's Second Inaugural Address", "search": "Lincoln Second Inaugural Address 1865" }
+  },
+  {
+    "doc": "d-garrison",
+    "text": { "wikisource": "The Liberator/To the Public", "search": "Garrison \"To the Public\" Liberator 1831" }
+  }
+]

@@ -1,0 +1,33 @@
+# Downloads full-resolution public-domain scans and typed texts for Clio's
+# primary sources (see tools/archive-sources.json) and puts them on the
+# "archive-assets" branch for review. No AI. Run it from the Actions tab.
+name: Archive (scans and texts)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Download scans and texts
+        run: |
+          npm install --no-save --no-package-lock node-html-parser@6
+          node tools/fetch-archive.mjs
+      - name: Put the results on the archive-assets branch
+        run: |
+          cat archive-report.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B archive-assets
+          git add img/hi data/texts data/archive.json
+          git commit -m "Archive: full-resolution scans and typed texts" || { echo "Nothing new."; exit 0; }
+          git push -f origin archive-assets

@@ -51,14 +51,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules on sources, citations and i
 
 ## Site helpers
 
-Five helpers do routine work on GitHub. Four of them use Claude. They follow the rules in [CLAUDE.md](CLAUDE.md): they never invent facts, quote the passage behind every verdict, and propose changes for a maintainer to approve. They never merge anything.
+Four helpers do routine work on GitHub. Three of them use Claude. They follow the rules in [CLAUDE.md](CLAUDE.md): they never invent facts, quote the passage behind every verdict, and propose changes for a maintainer to approve. They never merge anything.
 
 | Helper | When it runs | What it does |
 | --- | --- | --- |
 | **Issue helper** | When a maintainer adds the `helper` label to an issue, or writes `@claude` in a comment | Checks a reported problem or suggested source against the source itself, replies with a verdict, and opens a pull request when the fix is clear |
 | **Citation checker** | On every pull request that changes `index.html` or `data/` | Opens each new or changed source and comments with what supports each change |
-| **Researcher** | When you start it from the Actions tab, with a topic or none | Researches one topic, adds sourced facts to `data/edits.json`, and opens a pull request with a table of every new sentence and its quote |
-| **Gap finder** | The 1st of each month, or on demand from the Actions tab | Researches up to five paragraphs that still need a source and opens one issue with what it found |
+| **Researcher** | Every Wednesday, or whenever you start it from the Actions tab | By default, finds sources online for up to five paragraphs that still say "needs a source" and adds footnotes, citing only where a source supports every claim. Or, if you choose "Research a topic", adds new sourced content about one topic. Either way it opens a pull request |
 | **Link checker** | Every Monday, or on demand | Checks every outside link and keeps one issue listing broken links. No AI and no cost |
 
 **Setup.** The AI helpers need an Anthropic API key, saved as a repository secret named `ANTHROPIC_API_KEY` under **Settings → Secrets and variables → Actions**. They also need the [Claude GitHub App](https://github.com/apps/claude) installed on the repository. Each run is billed to that API key. Each helper has a cap on how much it can do per run, which keeps costs small.
@@ -74,6 +73,9 @@ Five helpers do routine work on GitHub. Four of them use Claude. They follow the
 | `img/` | Scans of primary sources |
 | `img/portraits/` | Public-domain portraits, credited in `data/edits.json` and [CREDITS.md](CREDITS.md) |
 | `tools/check.mjs` | Checks the code and data. Run with `node tools/check.mjs` |
+| `tools/gaps.mjs` | Lists paragraphs that still need a source |
+| `tools/fetch-archive.mjs` | Downloads full-resolution scans and typed texts (the Archive workflow runs it) |
+| `data/archive.json`, `data/texts/`, `img/hi/` | Full-resolution scans and typed texts of primary sources |
 | `tests/` | Browser tests for maintainers (Python and Playwright) |
 
 ## Licences

@@ -107,7 +107,8 @@ list.forEach((e, i) => {
   if (e.kind === 'cite') {
     if (!refExists(e.ref)) fail(`${at} (cite) cites an unknown source: ${e.ref}`);
     if (!paraExists(e.key)) fail(`${at} (cite) is for an unknown paragraph: ${e.key}`);
-    if (e.quote && !quoteIn(e.quote, e.ref)) fail(`${at} (cite) quote is not found word for word in its source's excerpt.`);
+    if (!e.quote) fail(`${at} (cite) needs the supporting quote from its source.`);
+    else if (!quoteIn(e.quote, e.ref)) fail(`${at} (cite) quote is not found word for word in its source's excerpt.`);
   }
 });
 

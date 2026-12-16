@@ -1,0 +1,138 @@
+{
+ "d-emanc": {
+  "images": [
+   {
+    "file": "img/hi/emanc-1.jpg",
+    "label": "Page 1 of 5, the signed original",
+    "w": 2400,
+    "h": 3751,
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Emancipation_Proclamation,_01-01-1863_(Page_1_of_5)_(3695343876).jpg"
+   }
+  ]
+ },
+ "d-13": {
+  "images": [
+   {
+    "file": "img/hi/13-1.jpg",
+    "label": "Joint resolution of Congress, signed by Lincoln on 1 February 1865",
+    "w": 2400,
+    "h": 3066,
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:13th_Amendment_Pg1of1_AC.jpg"
+   }
+  ],
+  "text": {
+   "file": "data/texts/d-13.txt",
+   "title": "13th Amendment to the United States Constitution",
+   "source": "https://en.wikisource.org/wiki/13th_Amendment_to_the_United_States_Constitution"
+  }
+ },
+ "d-14": {
+  "images": [
+   {
+    "file": "img/hi/14-1.jpg",
+    "label": "Joint resolution of Congress, page 1 of 2",
+    "w": 2400,
+    "h": 3143,
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:14th_Amendment_Pg1of2_AC.jpg"
+   },
+   {
+    "file": "img/hi/14-2.jpg",
+    "label": "Joint resolution of Congress, page 2 of 2",
+    "w": 2400,
+    "h": 3113,
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:14th_Amendment_Pg2of2_AC.jpg"
+   }
+  ],
+  "text": {
+   "file": "data/texts/d-14.txt",
+   "title": "14th Amendment to the United States Constitution",
+   "source": "https://en.wikisource.org/wiki/14th_Amendment_to_the_United_States_Constitution"
+  }
+ },
+ "d-15": {
+  "images": [
+   {
+    "file": "img/hi/15-1.jpg",
+    "label": "Joint resolution of Congress",
+    "w": 2400,
+    "h": 3298,
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:15th_Amendment_Pg1of1_AC.jpg"
+   }
+  ],
+  "text": {
+   "file": "data/texts/d-15.txt",
+   "title": "15th Amendment to the United States Constitution",
+   "source": "https://en.wikisource.org/wiki/15th_Amendment_to_the_United_States_Constitution"
+  }
+ },
+ "d-mercury": {
+  "images": [
+   {
+    "file": "img/hi/mercury-1.jpg",
+    "label": "The broadside of 20 December 1860",
+    "w": 2400,
+    "h": 4701,
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Charleston_Mercury_Secession_Broadside,_1860.jpg"
+   }
+  ]
+ },
+ "d-gaddr": {
+  "images": [
+   {
+    "file": "img/hi/gaddr-1.jpg",
+    "label": "The “Nicolay copy,” page 1",
+    "w": 2400,
+    "h": 2949,
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Gettysburg_Address-_Nicolay_Copy,_1863_WDL9590.pdf"
+   },
+   {
+    "file": "img/hi/gaddr-2.jpg",
+    "label": "The “Nicolay copy,” page 2",
+    "w": 2400,
+    "h": 3838,
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Gettysburg_Address-_Nicolay_Copy,_1863_WDL9590.pdf"
+   }
+  ],
+  "text": {
+   "file": "data/texts/d-gaddr.txt",
+   "title": "Gettysburg Address (Nicolay draft)",
+   "source": "https://en.wikisource.org/wiki/Gettysburg_Address_(Nicolay_draft)"
+  }
+ },
+ "d-sc": {
+  "text": {
+   "file": "data/texts/d-sc.txt",
+   "title": "Declaration of the Immediate Causes Which Induce and Justify the Secession of South Carolina from the Federal Union",
+   "source": "https://en.wikisource.org/wiki/Declaration_of_the_Immediate_Causes_Which_Induce_and_Justify_the_Secession_of_South_Carolina_from_the_Federal_Union"
+  }
+ },
+ "d-hodges": {
+  "text": {
+   "file": "data/texts/d-hodges.txt",
+   "title": "Oregon Historical Quarterly/Volume 37/Number 1/News and Comment",
+   "source": "https://en.wikisource.org/wiki/Oregon_Historical_Quarterly%2FVolume_37%2FNumber_1%2FNews_and_Comment"
+  }
+ },
+ "d-second": {
+  "text": {
+   "file": "data/texts/d-second.txt",
+   "title": "Abraham Lincoln's Second Inaugural Address",
+   "source": "https://en.wikisource.org/wiki/Abraham_Lincoln's_Second_Inaugural_Address"
+  }
+ },
+ "d-garrison": {
+  "text": {
+   "file": "data/texts/d-garrison.txt",
+   "title": "1911 Encyclopædia Britannica/Garrison, William Lloyd",
+   "source": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FGarrison%2C_William_Lloyd"
+  }
+ }
+}

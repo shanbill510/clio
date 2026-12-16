@@ -45,26 +45,32 @@ async function commonsImage(title, page, outFile) {
   return { ok: true, file: outFile, w: ii.thumbwidth || ii.width, h: ii.thumbheight || ii.height, bytes: buf.length, license: lic, source: ii.descriptionurl };
 }
 
+const norm = (t) => t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ');
+async function wikisourcePage(title) {
+  const p = new URLSearchParams({ action: 'parse', page: title, prop: 'text', redirects: '1', format: 'json', formatversion: '2' });
+  const j = await getJSON('https://en.wikisource.org/w/api.php?' + p);
+  if (j.error) return null;
+  const root = parse(j.parse.text);
+  root.querySelectorAll('style,script,sup.reference,.ws-noexport,.wst-header,.ws-header,.mw-editsection,.navbox,.licenseContainer,.wst-license,.mw-references-wrap,ol.references,.noprint,.ws-summary,figure,figcaption,.thumb,.thumbcaption,.gallery,table.toccolours').forEach((n) => n.remove());
+  const text = root.structuredText.replace(/\[edit\]/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  return { title: j.parse.title, text };
+}
+// Accept a page only if it contains the passage in "must", so a wrong page is never used.
 async function wikisourceText(spec) {
-  let title = spec.wikisource;
-  const tryParse = async (t) => {
-    const p = new URLSearchParams({ action: 'parse', page: t, prop: 'text', redirects: '1', format: 'json', formatversion: '2' });
+  const ok = (r) => r && r.text.length >= 150 && (!spec.must || norm(r.text).includes(norm(spec.must)));
+  let res = await wikisourcePage(spec.wikisource);
+  if (!ok(res)) {
+    res = null;
+    const p = new URLSearchParams({ action: 'query', list: 'search', srsearch: spec.search || `"${spec.must}"`, srnamespace: '0', srlimit: '6', format: 'json', formatversion: '2' });
     const j = await getJSON('https://en.wikisource.org/w/api.php?' + p);
-    return j.error ? null : j.parse;
-  };
-  let res = await tryParse(title);
-  if (!res && spec.search) {
-    const p = new URLSearchParams({ action: 'query', list: 'search', srsearch: spec.search, srnamespace: '0', srlimit: '1', format: 'json', formatversion: '2' });
-    const j = await getJSON('https://en.wikisource.org/w/api.php?' + p);
-    const hit = j.query.search[0];
-    if (hit) { title = hit.title; res = await tryParse(title); }
+    for (const hit of j.query.search) {
+      await sleep(800);
+      const r = await wikisourcePage(hit.title);
+      if (ok(r) && r.text.length < 40000) { res = r; break; }
+    }
   }
-  if (!res) return { ok: false, why: 'no Wikisource page found' };
-  const root = parse(res.text);
-  root.querySelectorAll('style,script,sup.reference,.ws-noexport,.wst-header,.ws-header,.mw-editsection,.navbox,table.licenseContainer,.licenseContainer,.wst-license,.mw-references-wrap,ol.references,.noprint,.ws-summary').forEach((n) => n.remove());
-  let text = root.structuredText.replace(/\[edit\]/g, '').replace(/\n{3,}/g, '\n\n').trim();
-  if (text.length < 200) return { ok: false, why: `text too short (${text.length} characters)` };
-  return { ok: true, title: res.title, text, source: 'https://en.wikisource.org/wiki/' + encodeURIComponent(res.title.replace(/ /g, '_')) };
+  if (!res) return { ok: false, why: `no Wikisource page containing "${spec.must}" was found` };
+  return { ok: true, title: res.title, text: res.text, source: 'https://en.wikisource.org/wiki/' + encodeURIComponent(res.title.replace(/ /g, '_')) };
 }
 
 for (const item of list) {

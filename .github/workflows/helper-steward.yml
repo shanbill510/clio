@@ -128,9 +128,9 @@ jobs:
             set its status in data/agenda.json back to "open" with a one-line "note".
             Then run `node tools/check.mjs` until it passes, and finish with
             `git add data/edits.json data/agenda.json`, `git commit -m "Steward fix: <what>"` (one -m, one line; separate commands, not chained with &&) and
-            `git push origin HEAD:BRANCH` (BRANCH from above). Then post one short comment with
+            `git push origin BRANCH` (BRANCH from above, e.g. `git push origin research/run-123`). Then post one short comment with
             `gh pr comment` listing what you fixed and what you removed.
           claude_args: |
             --model claude-sonnet-5-5
             --max-turns 40
-            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh api repos/*/issues/*/comments*),Bash(node tools/check.mjs),Bash(node tools/check.mjs:*),Bash(git log:*),Bash(git branch:*),Bash(git add data/edits.json data/agenda.json),Bash(git commit:*),Bash(git push origin HEAD:research/:*),Bash(git status),Bash(git diff:*)"
+            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh api repos/*/issues/*/comments*),Bash(node tools/check.mjs),Bash(node tools/check.mjs:*),Bash(git log:*),Bash(git branch:*),Bash(git add data/edits.json data/agenda.json),Bash(git commit:*),Bash(git push origin research/:*),Bash(git status),Bash(git diff:*)"

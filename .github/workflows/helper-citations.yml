@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 1
       - uses: anthropics/claude-code-action@v1
@@ -52,5 +52,6 @@ jobs:
                - images: whether each new image has a credit, a rights statement and a source page.
             Do not edit files, approve, or merge. If nothing in the change needs a source, say so in one line.
           claude_args: |
+            --model claude-sonnet-5-5
             --max-turns 30
             --allowedTools "Read,Grep,Glob,WebFetch,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*),Bash(node tools/check.mjs)"

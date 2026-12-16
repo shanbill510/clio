@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 1
       - uses: anthropics/claude-code-action@v1
@@ -39,6 +39,7 @@ jobs:
           label_trigger: helper
           track_progress: true
           claude_args: |
+            --model claude-sonnet-5-5
             --max-turns 30
             --allowedTools "WebFetch,WebSearch,Bash(node tools/check.mjs),Bash(node tools/gaps.mjs:*)"
             --append-system-prompt "Follow CLAUDE.md. For a reported problem: open the cited source, decide whether the report is right, and reply with the passage and a verdict. If it is right and the fix is clear, make the smallest edit on a new branch and open a pull request for the maintainer. For a suggested source: check that it is reliable and readable online, list which Clio paragraphs it supports with quoted passages, and propose citations in a pull request only where the passage clearly supports the paragraph."

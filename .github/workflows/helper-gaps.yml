@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 1
       - uses: anthropics/claude-code-action@v1
@@ -42,5 +42,6 @@ jobs:
                Not found means nothing reliable was found.
             Do not edit any files.
           claude_args: |
+            --model claude-sonnet-5-5
             --max-turns 40
             --allowedTools "Read,Grep,Glob,WebFetch,WebSearch,Bash(node tools/gaps.mjs:*),Bash(gh issue list:*),Bash(gh issue create:*),Bash(gh label create:*)"

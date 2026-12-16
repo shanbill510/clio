@@ -103,7 +103,7 @@ jobs:
         if: steps.s.outputs.act == 'fix'
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          allowed_bots: "claude[bot]"
+          allowed_bots: "claude[bot],github-actions[bot]"
           show_full_output: true
           prompt: |
             REPO: ${{ github.repository }}

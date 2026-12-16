@@ -41,7 +41,6 @@ jobs:
       REPO: ${{ github.repository }}
       BRANCH: ${{ github.event.workflow_run.head_branch }}
       SHA: ${{ github.event.workflow_run.head_sha }}
-      SINCE: ${{ github.event.workflow_run.run_started_at }}
     steps:
       - name: Read the verdict and the Check result
         id: s
@@ -50,7 +49,8 @@ jobs:
           if [ -z "$pr" ]; then echo "No open pull request for $BRANCH."; echo "act=none" >> "$GITHUB_OUTPUT"; exit 0; fi
           head=$(gh pr view "$pr" -R "$REPO" --json headRefOid -q .headRefOid)
           if [ "$head" != "$SHA" ]; then echo "Newer commits exist; a later run will decide."; echo "act=none" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # Only trust verdicts written by the helpers themselves, after this review started.
+          # Only trust verdicts written by the helpers themselves, after the newest commit.
+          SINCE=$(gh api "repos/$REPO/commits/$SHA" -q .commit.committer.date)
           verdict=$(gh api "repos/$REPO/issues/$pr/comments" --paginate \
             -q "[.[] | select((.user.login|test(\"^(claude|github-actions)\\\\[bot\\\\]$\")) and .updated_at >= \"$SINCE\" and (.body|test(\"CLIO-VERDICT:\")))] | last | .body // \"\"" \
             | grep -o 'CLIO-VERDICT: [a-z]*' | tail -1 | cut -d' ' -f2)

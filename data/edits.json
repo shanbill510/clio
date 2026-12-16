@@ -448,7 +448,7 @@
    "site": "American Battlefield Trust",
    "year": "",
    "url": "https://www.battlefields.org/learn/civil-war/battles/second-manassas",
-   "excerpt": "Aug 28 - 30, 1862 … Confederate Victory … Jackson’s forces complete a remarkable 55-mile march … Lee and Longstreet seize the initiative and launch a massive counterattack against the Union left. … Despite heavy Confederate casualties, Second Manassas is a decisive victory for the Rebels."
+   "excerpt": "Aug 28 - 30, 1862 … Confederate Victory … Jackson’s forces complete a remarkable 55-mile march … Lee and Longstreet seize the initiative and launch a massive counterattack against the Union left."
   }
  },
  {
@@ -484,16 +484,6 @@
    "r-ed-2manassas-abt"
   ],
   "quote": "Lee and Longstreet seize the initiative and launch a massive counterattack against the Union left."
- },
- {
-  "_id": "add-second-manassas-3",
-  "kind": "addition",
-  "target": "ed-second-manassas",
-  "text": "The battle was a Confederate victory, won despite heavy Confederate losses.",
-  "refs": [
-   "r-ed-2manassas-abt"
-  ],
-  "quote": "Despite heavy Confederate casualties, Second Manassas is a decisive victory for the Rebels."
  },
  {
   "_id": "link-ed-second-manassas--antietam",

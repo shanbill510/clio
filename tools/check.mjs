@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from 'no
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import vm from 'node:vm';
 
 const problems = [];
 const fail = (msg) => problems.push(msg);
@@ -53,6 +54,62 @@ for (const [i, e] of (Array.isArray(edits) ? edits : []).entries()) {
   if (e.kind === 'cite' && !(typeof e.ref === 'string' && e.ref && typeof e.key === 'string')) fail(`${at} (cite) needs a key and a ref.`);
   if (e.kind === 'item' && (!e.node || !e.node.id || !e.node.n)) fail(`${at} (item) needs node.id and node.n.`);
 }
+
+// 4. Content rules for data/edits.json: ids, targets, sources and quotes must line up.
+function literal(name) {
+  const start = html.indexOf(`const ${name}=`);
+  if (start < 0) return null;
+  const i = start + `const ${name}=`.length, open = html[i], close = open === '{' ? '}' : ']';
+  let depth = 0, quote = null;
+  for (let j = i; j < html.length; j++) {
+    const c = html[j];
+    if (quote) { if (c === '\\') { j++; continue; } if (c === quote) quote = null; continue; }
+    if (c === '"' || c === "'" || c === '`') { quote = c; continue; }
+    if (c === open) depth++;
+    else if (c === close && --depth === 0) return vm.runInNewContext('(' + html.slice(i, j + 1) + ')');
+  }
+  return null;
+}
+const REFS = literal('REFS') || {}, PROF = literal('PROF') || {}, EVTD = literal('EVTD') || {};
+const baseIds = new Set([...html.matchAll(/\{id:'([a-z0-9-]+)',t:'/g)].map((m) => m[1]));
+const list = Array.isArray(edits) ? edits : [];
+const newIds = new Set(list.filter((e) => e.kind === 'item' && e.node).map((e) => e.node.id));
+const allIds = new Set([...baseIds, ...newIds]);
+const edRefs = Object.fromEntries(list.filter((e) => e.kind === 'ref').map((e) => [e.id, e.ref || {}]));
+const norm = (t) => String(t || '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
+const refExists = (r) => r in REFS || r in edRefs || (typeof r === 'string' && baseIds.has(r));
+const paraExists = (k) => {
+  const [id, part] = String(k).split(':');
+  if (PROF[id] && /^\d+$/.test(part)) return +part < (PROF[id].bio || []).length;
+  if (EVTD[id]) return ['bg', 'wh', 'wy'].includes(part);
+  return false;
+};
+const TYPES = new Set(['doc', 'per', 'evt', 'idea', 'book']);
+const quoteIn = (q, r) => { const ex = edRefs[r] && edRefs[r].excerpt; return !ex || norm(ex).includes(norm(q)); };
+list.forEach((e, i) => {
+  const at = `data/edits.json entry ${i + 1}`;
+  if (e.kind === 'ref' && !/^r-ed-[a-z0-9-]{3,80}$/.test(e.id || '')) fail(`${at} (source) id must look like r-ed-some-name.`);
+  if (e.kind === 'item' && e.node) {
+    if (!/^ed-[a-z0-9-]{2,70}$/.test(e.node.id || '')) fail(`${at} (item) id must look like ed-some-name.`);
+    if (!TYPES.has(e.node.t)) fail(`${at} (item ${e.node.id}) has an unknown type: ${e.node.t}`);
+    if (baseIds.has(e.node.id)) fail(`${at} (item ${e.node.id}) repeats an id that already exists.`);
+  }
+  if (e.kind === 'link') {
+    if (!allIds.has(e.from)) fail(`${at} (link) starts from an unknown item: ${e.from}`);
+    if (!allIds.has(e.to)) fail(`${at} (link) points to an unknown item: ${e.to}`);
+  }
+  if (e.kind === 'addition') {
+    if (!allIds.has(e.target)) fail(`${at} (addition) is for an unknown item: ${e.target}`);
+    for (const r of e.refs || []) if (!refExists(r)) fail(`${at} (addition) cites an unknown source: ${r}`);
+    if (!e.quote) fail(`${at} (addition) needs the supporting quote from its source.`);
+    else if (!(e.refs || []).some((r) => quoteIn(e.quote, r))) fail(`${at} (addition) quote is not found word for word in its source's excerpt.`);
+  }
+  if (e.kind === 'cite') {
+    if (!refExists(e.ref)) fail(`${at} (cite) cites an unknown source: ${e.ref}`);
+    if (!paraExists(e.key)) fail(`${at} (cite) is for an unknown paragraph: ${e.key}`);
+    if (e.quote && !quoteIn(e.quote, e.ref)) fail(`${at} (cite) quote is not found word for word in its source's excerpt.`);
+  }
+});
 
 if (problems.length) {
   console.error(`Found ${problems.length} problem${problems.length > 1 ? 's' : ''}:\n`);

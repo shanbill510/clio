@@ -51,12 +51,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules on sources, citations and i
 
 ## Site helpers
 
-Four helpers do routine checking on GitHub. Three of them use Claude. They follow the rules in [CLAUDE.md](CLAUDE.md): they never invent facts, quote the passage behind every verdict, and propose changes for a maintainer to approve. They never merge anything.
+Five helpers do routine work on GitHub. Four of them use Claude. They follow the rules in [CLAUDE.md](CLAUDE.md): they never invent facts, quote the passage behind every verdict, and propose changes for a maintainer to approve. They never merge anything.
 
 | Helper | When it runs | What it does |
 | --- | --- | --- |
 | **Issue helper** | When a maintainer adds the `helper` label to an issue, or writes `@claude` in a comment | Checks a reported problem or suggested source against the source itself, replies with a verdict, and opens a pull request when the fix is clear |
 | **Citation checker** | On every pull request that changes `index.html` or `data/` | Opens each new or changed source and comments with what supports each change |
+| **Researcher** | When you start it from the Actions tab, with a topic or none | Researches one topic, adds sourced facts to `data/edits.json`, and opens a pull request with a table of every new sentence and its quote |
 | **Gap finder** | The 1st of each month, or on demand from the Actions tab | Researches up to five paragraphs that still need a source and opens one issue with what it found |
 | **Link checker** | Every Monday, or on demand | Checks every outside link and keeps one issue listing broken links. No AI and no cost |
 

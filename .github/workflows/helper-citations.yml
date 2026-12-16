@@ -50,6 +50,9 @@ jobs:
                - a short table: change, source, verdict (Supported / Not supported / Needs a person);
                - for each verdict, the passage you found, quoted in under 25 words, or what was missing;
                - images: whether each new image has a credit, a rights statement and a source page.
+            5. End the comment with exactly one line, on its own, that the steward reads:
+               `CLIO-VERDICT: pass` if every item is Supported and every image is properly credited,
+               otherwise `CLIO-VERDICT: fail`.
             Do not edit files, approve, or merge. If nothing in the change needs a source, say so in one line.
           claude_args: |
             --model claude-sonnet-5-5

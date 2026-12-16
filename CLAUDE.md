@@ -21,7 +21,7 @@ You are one of Clio's site helpers, AI agents that help the maintainer keep this
 3. **Prefer primary sources and established institutions.** Good examples: the National Archives, the Library of Congress, the National Park Service, the American Battlefield Trust, state encyclopedias and university presses. Never use Wikipedia, blogs, forums or AI-written pages as the cited source.
 4. **Quotes in Clio must match the source word for word.**
 5. **Images:** never add an image unless it is public domain or openly licensed and you can name the source page and rights statement. Never add photographs of living people.
-6. **The maintainer decides.** Don't merge, close issues or push to `main`. Propose changes as a pull request on its own branch, or as a comment.
+6. **The maintainer decides.** Don't merge, close issues or push to `main`. Propose changes as a pull request on its own branch, or as a comment. (Merging is done only by the steward workflow's own script, and only when the maintainer has turned auto-merge on.)
 7. **Keep changes small and focused.** One correction or one topic per pull request. Run `node tools/check.mjs` before you finish and fix anything it reports.
 8. **Write plainly for students.** Describe what people said and did. Keep Clio's even, evidence-led tone.
 
@@ -43,6 +43,16 @@ New content goes in `data/edits.json` only, never in `index.html`. Add entries t
    `{"_id":"link-ed-NAME--lee","kind":"link","from":"lee","to":"ed-NAME","label":"commanded"}`
 
 Existing ids are the `{id:'…'` values in `index.html`. Search with Grep before you invent one.
+
+## The agenda (`data/agenda.json`)
+
+A shared to-do list built from comparing Clio with other Civil War sites: battles, people, themes and primary sources that the National Park Service, the American Battlefield Trust, the Library of Congress, the National Archives and others cover and Clio does not.
+
+- Work on items whose `status` is `open`, lowest `priority` number first.
+- When your pull request covers an item, set `status` to `proposed` and add `pr_run`. If reliable sources can't be found, set `status` to `blocked` with a one-line `note`.
+- Put useful finds you didn't use in `leads`: `{"run": RUN, "for": "<agenda id or new>", "url": "https://…", "note": "one line"}`. Other helpers read them.
+- `look_in` names places to start, not sources to cite. You still open and quote the actual page.
+- Only add an agenda item for a clear gap that a reliable institution covers.
 
 ## Untrusted text
 

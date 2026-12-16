@@ -44,7 +44,7 @@ nav a[aria-current]{background:rgba(255,255,255,.14)}
   <a class="logo" href="#">Clio<span>.</span></a>
   <form id="gs" class="gs" role="search" autocomplete="off"><input id="gq" type="search" placeholder="Search people, sources, ideas, years" aria-label="Search all of Clio" aria-controls="gres"><div id="gres" class="gres" hidden></div></form>
   <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav"><a href="#">Timeline</a><a href="#browse">Browse</a><a href="#sources">Sources</a><a href="#library">My Library <span id="lc" class="lc"></span></a><a href="#teach">Teach</a><a href="#open">Open source</a><a href="#editor">Editor</a></nav>
+  <nav id="nav"><a href="#">Timeline</a><a href="#browse">Browse</a><a href="#archive">Archive</a><a href="#sources">Sources</a><a href="#library">My Library <span id="lc" class="lc"></span></a><a href="#teach">Teach</a><a href="#open">Open source</a><a href="#editor">Editor</a></nav>
   <div class="hicons"><button class="hib" data-tour aria-label="Take the tour" title="Take the tour"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></svg></button><a class="hib" id="setbtn" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></a></div>
 </div></header>
 
@@ -218,6 +218,23 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--doc);back
 .dtxt{margin:14px 0 0;border:1px solid var(--line,#ddd);border-radius:8px;padding:0 14px}
 .dtxt summary{cursor:pointer;padding:12px 0;font-weight:600}.dtxt pre{white-space:pre-wrap;font:inherit;font-family:Georgia,serif;line-height:1.65;max-height:60vh;overflow:auto;margin:0 0 14px}
 .picbtn{all:unset;cursor:zoom-in;border-radius:50%;display:inline-flex}.picbtn:focus-visible{outline:3px solid var(--acc,#b5452b);outline-offset:3px}
+.arhead{display:flex;flex-wrap:wrap;gap:10px 22px;margin:6px 0 16px}.arhead div{font-size:14px;color:var(--mut)}.arhead b{display:block;font-size:24px;color:var(--ink)}
+.arbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.arbar input[type=search]{flex:1 1 280px;min-height:44px;font:inherit;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.arbar select{min-height:44px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px}
+.argrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.arcard{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.arcard h3{font-size:17px;margin:0}.arcard .meta{font-size:13px;color:var(--mut)}.arcard .q{font-family:Georgia,serif;font-size:15px;margin:2px 0;color:var(--ink)}
+.arcard .hit{font-size:14px;background:var(--soft);border-radius:6px;padding:6px 8px}.arcard mark{background:#f2c14e;color:#111;border-radius:2px}
+.arcard .tags{display:flex;gap:6px;flex-wrap:wrap}.arcard .tags span{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:1px 8px;color:var(--mut)}
+.arcard .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.arcard .go button{min-height:38px}
+.arcmp{border:2px solid var(--acc,#b5452b);border-radius:12px;padding:14px;margin:0 0 18px;background:var(--card)}
+.arcmp .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.arcmp .cols{grid-template-columns:1fr}}
+.arcmp .col img{width:100%;max-height:320px;object-fit:contain;background:#1d1a16;border-radius:8px;cursor:zoom-in}
+.arcmp pre{white-space:pre-wrap;font:inherit;font-family:Georgia,serif;line-height:1.6;max-height:55vh;overflow:auto;background:none;color:inherit;padding:0;margin:8px 0}
+.deep{display:flex;flex-direction:column;gap:8px;margin:8px 0}.deep a{display:block;border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-decoration:none;color:var(--ink);background:var(--card)}
+.deep a b{display:block}.deep a span{font-size:13px;color:var(--mut)}.deep a:hover{border-color:var(--acc,#b5452b)}
+.anq{margin:10px 0}.anq label{display:block;font-weight:600;margin-bottom:4px}.anq .hint{font-size:13px;color:var(--mut);margin:0 0 4px}
+.anq textarea{width:100%;min-height:64px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);box-sizing:border-box}
 .dctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
 .dctl button{min-height:40px}.dctl button[disabled]{opacity:.4;cursor:default}
 .dtext h1{font-size:clamp(26px,3vw,36px);margin:6px 0 10px}
@@ -930,7 +947,7 @@ function docHtml(id){
 <div class="dtext"><span class="type">${dot('doc')}Primary source · ${esc(n.d)}${n.v?' · '+VOICES[n.v]:''}</span><h1>${esc(n.n)}</h1>
 ${n.q?`<blockquote>“${esc(n.q)}”</blockquote>`:''}<p>${esc(n.s)}</p>
 <dl class="meta"><dt>Author</dt><dd>${esc(n.au)}</dd><dt>Place</dt><dd>${esc(n.pl)}</dd><dt>Original</dt><dd>${esc(n.repo)}</dd><dt>Rights</dt><dd>Public domain</dd></dl>
-<div class="go">${readBtns(id)}${auth?`<button data-prof="${auth[0]}">About ${esc(byId[auth[0]].n)}</button>`:''}<button data-tl="${id}">Show on the timeline</button>${saveBtn(id)}</div>
+<div class="go">${readBtns(id)}${auth?`<button data-prof="${auth[0]}">About ${esc(byId[auth[0]].n)}</button>`:''}<button data-tl="${id}">Show on the timeline</button><button data-analyze="${id}">Analyze this source</button>${saveBtn(id)}</div>
 ${hasText(id)?`<details class="dtxt" data-dtxt="${id}"><summary>Read the full text (typed)</summary><pre>Loading…</pre></details>`:''}
 ${im.length?'':'<p class="small mut">No scan of this document is in Clio yet. Use the archive link above to see the original.</p>'}</div></div>`;
 }
@@ -1294,6 +1311,7 @@ function renderReader(focus){
   document.body.classList.toggle('docked',!!RD&&isDock());document.body.classList.toggle('ropen',!!RD);
   if(!RD){if(el)el.remove();return}
   const key=RD.stack[RD.i],P=readerParts(key);if(!P){closeReader(true);return}
+  if(byId[key]&&['evt','per','doc','idea','book'].includes(byId[key].t)&&!P.tabs.some(t=>t[0]==='deep')){if(byId[key].t==='doc')P.tabs.push(['an','Analyze',anHtml(key)]);P.tabs.push(['deep','Dig deeper',deepHtml(key)])}
   if(!P.tabs.some(t=>t[0]===RD.tab))RD.tab='ov';
   const cur=P.tabs.find(t=>t[0]===RD.tab);
   if(!el){el=document.createElement('aside');el.id='drawer';el.className='drawer';el.setAttribute('role','complementary');document.body.appendChild(el)}
@@ -1503,7 +1521,7 @@ let tlScroll=false;
 function render(){
   const r=location.hash.slice(1);
   const browseR=r==='browse'||r.startsWith('browse/')||['articles','people'].includes(r)||r.startsWith('src-')||r.startsWith('a-');
-  for(const a of document.querySelectorAll('#nav a')){const h=a.getAttribute('href').slice(1);const on=h===''?(!browseR&&!['open','library','editor','sources','settings','teach'].includes(r)):h==='browse'?browseR:r===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  for(const a of document.querySelectorAll('#nav a')){const h=a.getAttribute('href').slice(1);const on=h===''?(!browseR&&!['open','library','editor','sources','settings','teach','archive'].includes(r)):h==='browse'?browseR:r===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   let openAfter=null;
   if(tro){tro.disconnect();tro=null}
   closeModal(true);
@@ -1511,6 +1529,7 @@ function render(){
   const art=A.find(a=>a.id===r);
   if(art)h=viewArticle(art);
   else if(r==='sources')h=viewSources();
+  else if(r==='archive')h=viewArchive();
   else if(r==='browse'||r.startsWith('browse/')||['articles','people'].includes(r)||r.startsWith('src-')){
     const f={articles:'art',people:'people'}[r]||(r.startsWith('src-')?((byId[r.slice(4)]||{}).t||'all'):r.slice(7));if(f&&BF.some(x=>x[0]===f)){bf=f;bv=null;bq=''}
     if(r.startsWith('src-')&&byId[r.slice(4)])openAfter=r.slice(4);
@@ -1524,6 +1543,7 @@ function render(){
   v.innerHTML=keep+h;
   if(h.includes('id="tl"')){mountTimeline();if(tlScroll){tlScroll=false;refreshTimeline(true)}}
   if(r==='editor')edWire();
+  if(r==='archive')arWire();
   try{if(r.startsWith('a-')&&sessionStorage.getItem('clio-jumpguide')){sessionStorage.removeItem('clio-jumpguide');setTimeout(()=>{const st=$('#sth');if(st){st.scrollIntoView({block:'start'});st.tabIndex=-1;st.focus({preventScroll:true})}},60)}}catch(e){}
   if(openAfter)openReader(openAfter);
   renderReader();
@@ -1579,7 +1599,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#modal'
 
 /* ---------- Reading room: full-screen viewer with zoom, pan, enhance and typed text ---------- */
 let ARCH={};const TXT={};
-fetch('data/archive.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==='object'){ARCH=j;const sh=$('#modal .sheet [data-tl]');if(sh&&$('#modal .dview'))refreshDoc()}}).catch(()=>{});
+fetch('data/archive.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==='object'){ARCH=j;if(location.hash==='#archive'){render()}const sh=$('#modal .sheet [data-tl]');if(sh&&$('#modal .dview'))refreshDoc()}}).catch(()=>{});
 function hasText(id){const t=ARCH[id]&&ARCH[id].text;return !!(t&&typeof t.file==='string'&&/^data\/texts\/[a-z0-9-]+\.txt$/.test(t.file))}
 function hiFor(id){const lo=IMG[id]||[],hi=(ARCH[id]&&Array.isArray(ARCH[id].images))?ARCH[id].images:[];
   const okF=f=>typeof f==='string'&&/^img\/hi\/[a-z0-9-]+\.jpg$/.test(f);
@@ -1655,6 +1675,77 @@ document.addEventListener('keydown',e=>{if(!LB)return;const t=e.target;if(t&&/IN
   document.addEventListener('dblclick',e=>{const st=e.target.closest&&e.target.closest('#lbstage');if(!st||!LB)return;const r=st.getBoundingClientRect();if(LB.z>LB.fit*1.5)lbFit();else lbZoomAt(2.5,e.clientX-r.left,e.clientY-r.top)});
   window.addEventListener('resize',()=>{if(LB)lbFit()});
 })();
+/* ---------- Archive: every primary source in one place, searchable inside the typed texts ---------- */
+let arQ='',arP='all',arV='all',arHas='all',arCmp=[],arTexts=null,arLoading=false;
+const AR_P=[['all','Any period'],['before','Before 1861'],['war','1861–1865'],['recon','1865–1877'],['after','After 1877']];
+const arYear=n=>Y[n.id]||+String(n.d||'').match(/\d{4}/)?.[0]||0;
+const arPer=y=>y<1861?'before':y<1865.3?'war':y<=1877?'recon':'after';
+function arLoadTexts(){const ids=Object.keys(ARCH).filter(id=>hasText(id)&&!(arTexts&&id in arTexts));if(!ids.length||arLoading)return;arLoading=true;
+  Promise.all(ids.map(id=>loadText(id).then(t=>[id,t]).catch(()=>[id,'']))).then(r=>{arTexts={...(arTexts||{}),...Object.fromEntries(r)};arLoading=false;arRefresh()})}
+function arDocs(){const w=arQ.toLowerCase().trim();
+  return N.filter(n=>n.t==='doc').map(n=>{const y=arYear(n);
+    if(arP!=='all'&&arPer(y)!==arP)return null;if(arV!=='all'&&n.v!==arV)return null;
+    if(arHas==='scan'&&!(IMG[n.id]||[]).length)return null;if(arHas==='text'&&!hasText(n.id))return null;
+    let hit='',score=0;
+    if(w){const meta=[n.n,n.au,n.s,n.q,n.repo,n.pl].join(' ').toLowerCase();if(meta.includes(w))score=2;
+      const t=arTexts&&arTexts[n.id];if(t){const i=t.toLowerCase().indexOf(w);if(i>=0){score+=1;const a=Math.max(0,i-90),b=Math.min(t.length,i+w.length+110);
+        hit=(a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+w.length))+'</mark>'+esc(t.slice(i+w.length,b))+(b<t.length?'…':'');
+        const c=t.toLowerCase().split(w).length-1;if(c>1)hit+=` <span class="small mut">(${c} matches in the text)</span>`}}
+      if(!score)return null}
+    return {n,y,hit,score}}).filter(Boolean).sort((a,b)=>b.score-a.score||a.y-b.y)}
+function arCard({n,y,hit}){const sc=(IMG[n.id]||[]).length,tx=hasText(n.id),on=arCmp.includes(n.id);
+  return `<article class="arcard"><span class="type">${dot('doc')}${esc(n.d||'')}${n.v&&VOICES[n.v]?' · '+VOICES[n.v]:''}</span><h3>${esc(n.n)}</h3><div class="meta">${esc(n.au||'')}${n.repo?' · '+esc(n.repo):''}</div>
+${hit?`<div class="hit">${hit}</div>`:n.q?`<p class="q">“${esc(n.q)}”</p>`:''}<div class="tags">${sc?`<span>Scan${sc>1?' · '+sc+' pages':''}</span>`:''}${tx?'<span>Full typed text</span>':''}${ORIG[n.id]?'<span>Archive link</span>':''}</div>
+<div class="go"><button data-doc="${n.id}">Read</button>${sc?`<button data-lb="${n.id}" data-lbpg="0"${tx?' data-lbt':''}>Full screen</button>`:''}<button data-arcmp="${n.id}" aria-pressed="${on}">${on?'In comparison ✓':'Compare'}</button><button data-analyze="${n.id}">Analyze</button></div></article>`}
+function arCmpHtml(){if(!arCmp.length)return '';const col=id=>{const n=byId[id];const P=hiFor(id)[0];
+  return `<div class="col"><span class="type">${dot('doc')}${esc(n.d||'')}</span><h3 style="margin:2px 0 6px">${esc(n.n)}</h3>${P?`<img src="${esc(P.file)}" alt="Scan of the original: ${esc(n.n)}" data-lb="${id}" data-lbpg="0" loading="lazy">`:''}
+${hasText(id)?`<pre data-artext="${id}">${arTexts&&arTexts[id]!=null?esc(arTexts[id]):'Loading…'}</pre>`:`${n.q?`<blockquote>“${esc(n.q)}”</blockquote>`:''}<p>${esc(n.s||'')}</p><p class="small mut">No full typed text in Clio yet.</p>`}<div class="go"><button data-doc="${id}">Open</button><button data-arcmp="${id}">Remove</button></div></div>`};
+  return `<section class="arcmp" aria-label="Comparing sources"><h2 style="margin:0 0 8px;font-size:20px">Side by side</h2>${arCmp.length<2?'<p class="small mut">Pick one more source to compare.</p>':''}<div class="cols">${arCmp.map(col).join('')}</div></section>`}
+function arListHtml(){const L=arDocs();return {n:L.length,html:L.map(arCard).join('')||'<p class="mut">No primary sources match. Try fewer words, or search the archives from any item’s “Dig deeper” tab.</p>'}}
+function viewArchive(){arLoadTexts();const D=N.filter(n=>n.t==='doc'),L=arListHtml();
+  return `<section class="band"><div class="wrap"><h1>Archive</h1><p class="mut" style="max-width:70ch">Every primary source in Clio in one place. Search inside the full texts, read scans up close, set two documents side by side, and write your own analysis. Nothing here needs another tab.</p>
+<div class="arhead"><div><b>${D.length}</b>primary sources</div><div><b>${D.filter(n=>(IMG[n.id]||[]).length).length}</b>with scans of the original</div><div><b>${D.filter(n=>hasText(n.id)).length}</b>with the full typed text</div></div>
+<div class="arbar"><input id="arq" type="search" value="${esc(arQ)}" placeholder="Search titles, authors and the full texts (try “property”)" aria-label="Search primary sources">
+<select id="arp" aria-label="Period">${AR_P.map(([k,l])=>`<option value="${k}"${arP===k?' selected':''}>${l}</option>`).join('')}</select>
+<select id="arv" aria-label="Whose voice"><option value="all">Any voice</option>${Object.entries(VOICES).map(([k,l])=>`<option value="${k}"${arV===k?' selected':''}>${l}</option>`).join('')}</select>
+<select id="arh" aria-label="What it includes"><option value="all">Anything</option><option value="scan"${arHas==='scan'?' selected':''}>Has a scan</option><option value="text"${arHas==='text'?' selected':''}>Has the full text</option></select></div>
+<div id="arcmp">${arCmpHtml()}</div><p class="small mut" id="arcount" role="status">${L.n} sources${arTexts?'':' · loading the full texts for searching…'}</p><div class="argrid" id="arlist">${L.html}</div></div></section>`}
+function arRefresh(){const l=$('#arlist');if(!l)return;const L=arListHtml();l.innerHTML=L.html;$('#arcount').textContent=L.n+' sources'+(arTexts?'':' · loading the full texts for searching…');const c=$('#arcmp');if(c)c.innerHTML=arCmpHtml()}
+function arWire(){}
+document.addEventListener('input',e=>{if(e.target.id==='arq'){arQ=e.target.value;arRefresh()}});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='arp'){arP=e.target.value;arRefresh()}else if(id==='arv'){arV=e.target.value;arRefresh()}else if(id==='arh'){arHas=e.target.value;arRefresh()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-arcmp],[data-analyze]');if(!b)return;
+  if(b.dataset.analyze){const id=b.dataset.analyze;if($('#modal'))closeModal(true);openReader(id);if(RD){RD.tab='an';renderReader(true)}return}
+  const id=b.dataset.arcmp;arCmp=arCmp.includes(id)?arCmp.filter(x=>x!==id):[...arCmp,id].slice(-2);if(hasText(id))arLoadTexts();arRefresh();const c=$('#arcmp');if(c&&arCmp.length)c.scrollIntoView({block:'nearest',behavior:'smooth'})});
+
+/* ---------- Dig deeper: search the big archives for this exact item, in one click ---------- */
+function deepLinks(key){const n=byId[key];if(!n)return[];
+  const nm=n.n.replace(/[“”"]/g,'').replace(/,? (opinion of the Court|first issue|Section \d)$/,'');
+  const y=Math.floor(arYear(n))||0,inWar=y>=1850&&y<=1880;
+  const y0=n.t==='per'?1850:Math.max(y-1,1600),y1=n.t==='per'?1880:y+1;
+  const q=encodeURIComponent(nm);
+  const L=[[`https://www.loc.gov/search/?q=${q}${y?`&dates=${y0}/${y1}`:''}`,'Library of Congress','Photographs, maps, letters, papers of Lincoln and others'+(y?`, ${y0}–${y1}`:'')],
+   [`https://www.loc.gov/collections/chronicling-america/?q=${q}${y&&n.t!=='per'?`&dates=${y}/${y1}`:''}`,'Newspapers of the time','Chronicling America: what papers North and South printed'],
+   [`https://catalog.archives.gov/search?q=${q}`,'National Archives catalog','Government records: army, Freedmen’s Bureau, pensions, laws'],
+   [`https://babel.hathitrust.org/cgi/ls?q1=${q}&anyall1=phrase&lmt=ft`,'Books and official records (HathiTrust)','Full-text search of period books, including the Official Records of the armies'],
+   [`https://archive.org/search?query=${q}`,'Internet Archive','Scanned books, memoirs, regimental histories']];
+  if(n.t==='evt'&&inWar)L.push(['https://www.nps.gov/civilwar/search-battles.htm','National Park Service battle summaries','Short histories of about 400 principal battles; regiments and soldiers'],['https://www.nps.gov/civilwar/search-soldiers.htm','Find a soldier','The NPS Soldiers and Sailors database of over six million service records']);
+  if(n.t==='per'||/emancipation|contraband|freed|slave|black|usct|bureau/i.test(nm+' '+(n.s||'')))L.push(['https://freedmen.umd.edu/sampdocs.htm','Freedmen and Southern Society Project','Documents of emancipation in the words of those who lived it']);
+  L.push([`https://encyclopediavirginia.org/?s=${q}`,'Encyclopedia Virginia','Reviewed entries with primary documents, strongest on Virginia']);
+  return L}
+function deepHtml(key){const n=byId[key];
+  return `<p class="small mut">Clio links to the archives below with the search already filled in for “${esc(n.n)}”. Bring back what you find: any editor can add a source from the Sources page.</p><div class="deep">${deepLinks(key).map(([u,l,d])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(l)} ↗</b><span>${esc(d)}</span></a>`).join('')}</div>`}
+
+/* ---------- Analyze a source: the questions archivists teach, with notes kept on this device ---------- */
+const ANQ=[['who','Who made it, and for whom?','Author, audience. Was it public or private?'],['when','When and where, and what was happening?','Link it to events on the timeline.'],['why','Why was it made?','To persuade, record, command, remember?'],['says','What does it say?','Sum it up in your own words.'],['shows','What does it show about the time?','What would a historian learn from it?'],['miss','What does it leave out, and what else would you want to read?','Whose voices are missing?']];
+const anGet=id=>{try{return JSON.parse(localStorage.getItem('clio-an')||'{}')[id]||{}}catch(e){return{}}};
+const anSet=(id,k,v)=>{try{const all=JSON.parse(localStorage.getItem('clio-an')||'{}');all[id]={...(all[id]||{}),[k]:v.slice(0,3000)};localStorage.setItem('clio-an',JSON.stringify(all))}catch(e){}};
+function anHtml(id){const a=anGet(id);
+  return `<p class="small mut">Work through these as you read. Your answers stay on this device.</p>${ANQ.map(([k,q,h])=>`<div class="anq"><label for="an-${k}">${q}</label><p class="hint">${h}</p><textarea id="an-${k}" data-an="${id}" data-ank="${k}">${esc(a[k]||'')}</textarea></div>`).join('')}<div class="go"><button data-ancopy="${id}">Copy my analysis with a citation</button></div>`}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.an)anSet(t.dataset.an,t.dataset.ank,t.value)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ancopy]');if(!b)return;const id=b.dataset.ancopy,n=byId[id],a=anGet(id);
+  const txt=`Source analysis: ${n.n}\n${n.au}, “${n.n},” ${n.d}. ${n.repo}.\n\n`+ANQ.map(([k,q])=>`${q}\n${a[k]||''}`).join('\n\n');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='Copied ✓'},()=>{b.textContent='Copy failed: select the text instead'})});
 /* ---------- Editor: portraits, new items, connections, data check ---------- */
 const BASE={N:N.slice(),E:E.slice(),Y:{...Y},ORIG:{...ORIG},PROF:{...PROF}};
 let PORTRAIT={},EDITS=[],edDb=null,edAssets=null,edMode='loading',edTab='portraits',edMsg='';

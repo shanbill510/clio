@@ -1,0 +1,478 @@
+{
+ "about": "Shared to-do list for Clio's site helpers, built from a comparison with other Civil War sites (Dec 2026). Helpers pick open items, set status to 'proposed' with their pull request, and add useful finds to 'leads'. The maintainer can add, reorder or delete items.",
+ "items": [
+  {
+   "id": "battle-second-manassas",
+   "kind": "battle",
+   "title": "Second Battle of Manassas / Bull Run (Aug 1862)",
+   "why": "Major battle on ABT and NPS lists; Clio jumps from the Seven Days to Antietam.",
+   "look_in": [
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)",
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Encyclopedia Virginia (encyclopediavirginia.org)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "battle-new-orleans",
+   "kind": "battle",
+   "title": "Capture of New Orleans (Apr 1862)",
+   "why": "The South's largest city fell; key to the Anaconda Plan already in Clio.",
+   "look_in": [
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)",
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "battle-monitor-virginia",
+   "kind": "battle",
+   "title": "The Monitor and the Virginia at Hampton Roads (Mar 1862)",
+   "why": "First clash of ironclads; Clio has almost nothing on the naval war.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Encyclopedia Virginia (encyclopediavirginia.org)",
+    "Naval History and Heritage Command (history.navy.mil)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "battle-stones-river",
+   "kind": "battle",
+   "title": "Battle of Stones River (Dec 1862–Jan 1863)",
+   "why": "Western-theater battle on ABT's major list.",
+   "look_in": [
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)",
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "battle-wilderness-spotsylvania",
+   "kind": "battle",
+   "title": "The Wilderness and Spotsylvania (May 1864)",
+   "why": "Clio's Overland Campaign entry has no battle-level detail.",
+   "look_in": [
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)",
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Encyclopedia Virginia (encyclopediavirginia.org)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "battle-cold-harbor-crater",
+   "kind": "battle",
+   "title": "Cold Harbor and the Battle of the Crater (1864)",
+   "why": "The Crater is central to the USCT story Clio tells.",
+   "look_in": [
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)",
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "battle-port-hudson-millikens-bend",
+   "kind": "battle",
+   "title": "Port Hudson and Milliken's Bend (1863)",
+   "why": "Early combat by Black regiments; FSSP has a Union general's report on Milliken's Bend.",
+   "look_in": [
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)",
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Freedmen and Southern Society Project documents (freedmen.umd.edu/sampdocs.htm)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "battle-mobile-bay",
+   "kind": "battle",
+   "title": "Battle of Mobile Bay (Aug 1864)",
+   "why": "Naval victory that helped Lincoln win in 1864 (Clio has the 1864 election).",
+   "look_in": [
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)",
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "battle-franklin-nashville",
+   "kind": "battle",
+   "title": "Franklin and Nashville (Nov–Dec 1864)",
+   "why": "End of the Army of Tennessee; Clio's West stops at Atlanta.",
+   "look_in": [
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)",
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "battle-shenandoah-1864",
+   "kind": "battle",
+   "title": "Sheridan in the Shenandoah Valley (1864)",
+   "why": "Hard war; Encyclopedia Virginia covers it in depth.",
+   "look_in": [
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)",
+    "Encyclopedia Virginia (encyclopediavirginia.org)"
+   ],
+   "priority": 3,
+   "status": "open"
+  },
+  {
+   "id": "person-stonewall-jackson",
+   "kind": "person",
+   "title": "Thomas J. “Stonewall” Jackson",
+   "why": "Among the most-searched commanders; absent from Clio.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Encyclopedia Virginia (encyclopediavirginia.org)",
+    "Virginia Military Institute archives"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "person-meade",
+   "kind": "person",
+   "title": "George G. Meade",
+   "why": "Union commander at Gettysburg; absent.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "person-sheridan-thomas",
+   "kind": "person",
+   "title": "Philip Sheridan and George H. Thomas",
+   "why": "Key Union generals of 1864.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)"
+   ],
+   "priority": 3,
+   "status": "open"
+  },
+  {
+   "id": "person-forrest",
+   "kind": "person",
+   "title": "Nathan Bedford Forrest",
+   "why": "Commander at Fort Pillow (in Clio) and early Klan leader; needs careful sourcing.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Tennessee Encyclopedia (tennesseeencyclopedia.net)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "person-stanton-seward",
+   "kind": "person",
+   "title": "Edwin Stanton and William Seward",
+   "why": "Lincoln's war secretary and secretary of state; diplomacy is missing.",
+   "look_in": [
+    "Library of Congress (loc.gov), including Chronicling America newspapers",
+    "Office of the Historian (history.state.gov)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "person-stevens-sumner",
+   "kind": "person",
+   "title": "Thaddeus Stevens and Charles Sumner",
+   "why": "Leaders of Radical Reconstruction; Clio's Reconstruction has few lawmakers.",
+   "look_in": [
+    "US House History, Art & Archives (history.house.gov)",
+    "US Senate Historical Office (senate.gov)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "person-susie-king-taylor",
+   "kind": "person",
+   "title": "Susie King Taylor",
+   "why": "Nurse and teacher with the 33rd USCT; wrote the only published Black woman's wartime memoir.",
+   "look_in": [
+    "Documenting the American South (docsouth.unc.edu)",
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "person-sojourner-truth",
+   "kind": "person",
+   "title": "Sojourner Truth",
+   "why": "Abolitionist who recruited for the USCT and worked with freedpeople.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Library of Congress (loc.gov), including Chronicling America newspapers"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "person-martin-delany",
+   "kind": "person",
+   "title": "Martin R. Delany",
+   "why": "First Black field-grade officer in the US Army.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Library of Congress (loc.gov), including Chronicling America newspapers"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "person-elizabeth-keckley",
+   "kind": "person",
+   "title": "Elizabeth Keckley",
+   "why": "Formerly enslaved dressmaker to Mary Lincoln; author of Behind the Scenes (1868).",
+   "look_in": [
+    "Documenting the American South (docsouth.unc.edu)",
+    "Library of Congress (loc.gov), including Chronicling America newspapers"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "person-mary-chesnut",
+   "kind": "person",
+   "title": "Mary Boykin Chesnut",
+   "why": "Her diary is a core Confederate home-front source.",
+   "look_in": [
+    "Documenting the American South (docsouth.unc.edu)",
+    "South Carolina Encyclopedia (scencyclopedia.org)"
+   ],
+   "priority": 3,
+   "status": "open"
+  },
+  {
+   "id": "person-blanche-bruce",
+   "kind": "person",
+   "title": "Blanche K. Bruce",
+   "why": "First Black senator to serve a full term (Clio has Revels).",
+   "look_in": [
+    "US Senate Historical Office (senate.gov)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "theme-home-front-women",
+   "kind": "theme",
+   "title": "Women and the home front: nurses, workers, spies, the Sanitary Commission",
+   "why": "LoC and NPS both have women-in-war sets; Clio has only Clara Barton and Tubman.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Library of Congress (loc.gov), including Chronicling America newspapers",
+    "American Battlefield Trust battle pages (battlefields.org/learn/civil-war/battles)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "theme-bread-riots",
+   "kind": "theme",
+   "title": "Richmond bread riot (Apr 1863) and Confederate shortages",
+   "why": "Shows strain inside the Confederacy; Encyclopedia Virginia entry exists.",
+   "look_in": [
+    "Encyclopedia Virginia (encyclopediavirginia.org)",
+    "Library of Congress (loc.gov), including Chronicling America newspapers"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "theme-medicine",
+   "kind": "theme",
+   "title": "Medicine, disease and hospitals",
+   "why": "Disease killed more soldiers than battle; NPS and the National Museum of Civil War Medicine cover it.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "National Museum of Civil War Medicine (civilwarmed.org)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "theme-prisons",
+   "kind": "theme",
+   "title": "Prisons: Andersonville and the end of prisoner exchange",
+   "why": "Andersonville is an NPS site; exchange broke down over Black prisoners.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "National Archives (archives.gov, catalog.archives.gov, docsteach.org)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "theme-diplomacy",
+   "kind": "theme",
+   "title": "Diplomacy: Britain, France and the Trent affair",
+   "why": "Why Europe stayed out; emancipation's role abroad.",
+   "look_in": [
+    "Office of the Historian (history.state.gov)",
+    "Library of Congress (loc.gov), including Chronicling America newspapers"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "theme-west-native",
+   "kind": "theme",
+   "title": "The war in the West and Native nations (Glorieta Pass, Dakota War, Sand Creek)",
+   "why": "Wholly missing; NPS covers these sites.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Minnesota Historical Society (mnhs.org)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "theme-economy-draft",
+   "kind": "theme",
+   "title": "Money, conscription and desertion on both sides",
+   "why": "Greenbacks, the Confederate draft and 'rich man's war' complaints.",
+   "look_in": [
+    "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)",
+    "Encyclopedia Virginia (encyclopediavirginia.org)",
+    "Library of Congress (loc.gov), including Chronicling America newspapers"
+   ],
+   "priority": 3,
+   "status": "open"
+  },
+  {
+   "id": "theme-guerrilla",
+   "kind": "theme",
+   "title": "Guerrilla war and occupation",
+   "why": "Mosby is in Clio; the wider story is not.",
+   "look_in": [
+    "Encyclopedia Virginia (encyclopediavirginia.org)",
+    "Mapping Occupation (mappingoccupation.org)"
+   ],
+   "priority": 3,
+   "status": "open"
+  },
+  {
+   "id": "theme-family-reunion",
+   "kind": "theme",
+   "title": "Freedpeople searching for family: 'Information Wanted' ads",
+   "why": "Last Seen has digitized thousands of these ads; powerful sources for students.",
+   "look_in": [
+    "Last Seen: Finding Family After Slavery (informationwanted.org)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "theme-freedmens-schools",
+   "kind": "theme",
+   "title": "Freedmen's Bureau schools and Black churches",
+   "why": "Reconstruction education; LoC Reconstruction set covers it.",
+   "look_in": [
+    "Library of Congress (loc.gov), including Chronicling America newspapers",
+    "National Archives (archives.gov, catalog.archives.gov, docsteach.org)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "theme-army-in-reconstruction",
+   "kind": "theme",
+   "title": "The army's occupation of the South during Reconstruction",
+   "why": "Mapping Occupation shows where freedpeople could reach federal troops.",
+   "look_in": [
+    "Mapping Occupation (mappingoccupation.org)",
+    "National Archives (archives.gov, catalog.archives.gov, docsteach.org)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "source-annie-davis",
+   "kind": "source",
+   "title": "Annie Davis to Abraham Lincoln (1864)",
+   "why": "An enslaved Maryland woman asks Lincoln if she is free; on FSSP and DocsTeach.",
+   "look_in": [
+    "Freedmen and Southern Society Project documents (freedmen.umd.edu/sampdocs.htm)",
+    "National Archives (archives.gov, catalog.archives.gov, docsteach.org)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "source-millikens-bend-report",
+   "kind": "source",
+   "title": "A Union general's report on Milliken's Bend (1863)",
+   "why": "Black soldiers in combat, in an officer's words; on FSSP.",
+   "look_in": [
+    "Freedmen and Southern Society Project documents (freedmen.umd.edu/sampdocs.htm)"
+   ],
+   "priority": 1,
+   "status": "open"
+  },
+  {
+   "id": "source-sherman-fugitives",
+   "kind": "source",
+   "title": "Sherman on refusing to return fugitive slaves (1861)",
+   "why": "On FSSP.",
+   "look_in": [
+    "Freedmen and Southern Society Project documents (freedmen.umd.edu/sampdocs.htm)"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "source-usct-poster",
+   "kind": "source",
+   "title": "'Come and Join Us Brothers' recruiting poster",
+   "why": "Recruitment of Black soldiers; National Archives/DocsTeach.",
+   "look_in": [
+    "National Archives (archives.gov, catalog.archives.gov, docsteach.org)",
+    "Library of Congress (loc.gov), including Chronicling America newspapers"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "source-brady-photos",
+   "kind": "source",
+   "title": "Civil War photographs (Brady and Gardner)",
+   "why": "NARA holds over 6,000 Brady-era photographs; Clio has few images of events.",
+   "look_in": [
+    "National Archives (archives.gov, catalog.archives.gov, docsteach.org)",
+    "Library of Congress (loc.gov), including Chronicling America newspapers"
+   ],
+   "priority": 2,
+   "status": "open"
+  },
+  {
+   "id": "source-cornerstone-full",
+   "kind": "source",
+   "title": "Typed full texts for the remaining primary sources",
+   "why": "Clio's Archive has full texts for 8 of 39 sources; add more from Wikisource or archives via tools/archive-sources.json.",
+   "look_in": [
+    "Wikisource (en.wikisource.org) for public-domain transcriptions",
+    "Library of Congress (loc.gov), including Chronicling America newspapers",
+    "National Archives (archives.gov, catalog.archives.gov, docsteach.org)"
+   ],
+   "priority": 1,
+   "status": "open"
+  }
+ ],
+ "leads": []
+}

@@ -1,25 +1,31 @@
-# Site helper: the researcher.
-# Two jobs, chosen when you start it from the Actions tab:
-#  - "Fill paragraphs that need a source" (the default, and what the weekly run does):
-#    finds sources online for up to five "needs a source" paragraphs and adds footnotes.
-#  - "Research a topic": researches one topic and adds new sourced content.
-# Either way it opens a pull request. Nothing reaches the live site until you merge it.
+# Site helper: the researcher. Runs on its own three times a week:
+#  - Monday:    "Research the agenda": takes the top open item in data/agenda.json
+#               (a battle, person, theme or source other Civil War sites cover and Clio doesn't)
+#               and adds sourced content.
+#  - Wednesday: "Fill paragraphs that need a source": finds sources for up to five.
+#  - Friday:    "Maintenance": repairs broken links reported by the link checker and
+#               follows up on "Partly" or "Not supported" findings in open issues.
+# You can also start any task from the Actions tab. Every run opens a pull request;
+# the steward then checks it, asks the researcher to fix problems, and (only if you
+# turn on auto-merge) merges it when every citation is supported.
 name: Site helper (researcher)
 
 on:
   schedule:
-    - cron: "37 15 * * 3"
+    - cron: "37 15 * * 1,3,5"
   workflow_dispatch:
     inputs:
       task:
         description: "What should the researcher do?"
         type: choice
         options:
+          - Research the agenda
           - Fill paragraphs that need a source
+          - Maintenance
           - Research a topic
-        default: Fill paragraphs that need a source
+        default: Research the agenda
       topic:
-        description: "Topic (only for Research a topic; leave empty to let it choose)"
+        description: "Topic (only for Research a topic)"
         required: false
         default: ""
 
@@ -43,10 +49,16 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Choose today's task
+        id: pick
+        run: |
+          if [ -n "${{ inputs.task }}" ]; then t="${{ inputs.task }}"
+          else case "$(date -u +%u)" in 1) t="Research the agenda";; 3) t="Fill paragraphs that need a source";; *) t="Maintenance";; esac; fi
+          echo "task=$t" >> "$GITHUB_OUTPUT"
       - uses: anthropics/claude-code-action@v1
         env:
           TOPIC: ${{ inputs.topic }}
-          TASK: ${{ inputs.task || 'Fill paragraphs that need a source' }}
+          TASK: ${{ steps.pick.outputs.task }}
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
@@ -73,12 +85,36 @@ jobs:
             5. Title the pull request "Sources: N paragraphs". Its body has a table: paragraph key,
                source link, supporting quote. Under it, a "Couldn't fill" list with reasons.
 
+            TASK "Research the agenda":
+            1. Read data/agenda.json. Run `gh pr list --state open` and skip items an open pull
+               request already covers. Take the open item with the lowest priority number
+               (1 is most important); break ties by list order.
+            2. Use Grep on index.html and data/edits.json to see what Clio already has.
+            3. Research it in the places listed in "look_in" first, then other reliable
+               institutions. Follow "Research a topic" below for what to add.
+            4. In data/agenda.json set that item's "status" to "proposed" and add "pr_run": RUN.
+               If you could not find enough reliable sources, set "status" to "blocked" with a
+               one-line "note" saying why.
+            5. Useful finds you did not use (a good archive page, a source for another agenda
+               item, a related topic Clio lacks) go in "leads" as
+               {"run": RUN, "for": "<agenda id or new>", "url": "https://...", "note": "one line"}.
+               Add a new agenda item, status "open", only for a clear gap a reliable
+               institution covers.
+
+            TASK "Maintenance":
+            1. Run `gh issue list --label links --state open` and read the newest with
+               `gh issue view`. For each broken link to a source in data/edits.json, find where
+               the same page moved on the same site and update the URL. If the excerpt is no
+               longer on the page, leave it and note it in the pull request.
+            2. Run `gh issue list --state open --search "Partly OR \"Not supported\""` and read
+               them. Where a source shows that a Clio sentence in data/edits.json is wrong, correct
+               it with a new source. Do not change index.html; describe needed changes there in
+               the pull request instead.
+            3. Title the pull request "Maintenance: <what changed>".
+
             TASK "Research a topic":
-            If the topic is empty, choose ONE topic Clio covers thinly. Candidates: Second
-            Manassas (August 1862); the capture of New Orleans (April 1862); the Monitor and the
-            Virginia (March 1862); the Wilderness and Spotsylvania (May 1864); the Richmond bread
-            riot (April 1863); the US Sanitary Commission. First use Grep on index.html and
-            data/edits.json to confirm it isn't already covered. Find two or three reliable
+            If the topic is empty, use "Research the agenda" instead. First use Grep on index.html
+            and data/edits.json to confirm it isn't already covered. Find two or three reliable
             sources, then add `ref`s, a new `item` or `addition`s to an existing item, and two to
             five `link`s. Write 3 to 6 sentences in all, each backed by a quote from an excerpt.
             Title the pull request "Research: <topic>". Its body has a table: sentence, source
@@ -87,12 +123,12 @@ jobs:
             BOTH TASKS, to finish:
             a. Run `node tools/check.mjs` and fix everything it reports, repeating until it passes.
             b. Using the RUN number above in place of RUN, run `git checkout -b research/run-RUN`,
-               `git add data/edits.json`, `git commit -m "<pull request title>"` and
+               `git add data/edits.json data/agenda.json`, `git commit -m "<pull request title>"` and
                `git push -u origin research/run-RUN`.
             c. Open the pull request with `gh pr create --base main --head research/run-RUN`.
-            Edit no file except data/edits.json. If nothing could be added, open no pull request;
+            Edit no file except data/edits.json and data/agenda.json. If nothing could be added, open no pull request;
             say why in your final message.
           claude_args: |
             --model claude-sonnet-5-5
-            --max-turns 50
-            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),WebFetch,WebSearch,Bash(printenv TOPIC),Bash(printenv TASK),Bash(gh pr list:*),Bash(node tools/check.mjs),Bash(node tools/gaps.mjs:*),Bash(git checkout -b research/:*),Bash(git add data/edits.json),Bash(git commit -m :*),Bash(git push -u origin research/:*),Bash(git status),Bash(git diff:*),Bash(gh pr create:*)"
+            --max-turns 60
+            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,WebSearch,Bash(printenv TOPIC),Bash(printenv TASK),Bash(gh pr list:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(node tools/check.mjs),Bash(node tools/gaps.mjs:*),Bash(git checkout -b research/:*),Bash(git add data/edits.json data/agenda.json),Bash(git commit -m :*),Bash(git push -u origin research/:*),Bash(git status),Bash(git diff:*),Bash(gh pr create:*)"

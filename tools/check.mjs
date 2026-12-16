@@ -36,6 +36,22 @@ if (existsSync('data/archive.json')) {
     if (v.text && (!/^data\/texts\/[a-z0-9-]+\.txt$/.test(v.text.file) || !existsSync(v.text.file))) fail(`data/archive.json ${doc}: missing typed text ${v.text.file}`);
   }
 }
+// 3c. data/agenda.json: the helpers' shared to-do list.
+if (existsSync('data/agenda.json')) {
+  let ag = null;
+  try { ag = JSON.parse(readFileSync('data/agenda.json', 'utf8')); } catch (e) { fail(`data/agenda.json is not valid JSON: ${e.message}`); }
+  if (ag) {
+    if (!Array.isArray(ag.items) || !Array.isArray(ag.leads)) fail('data/agenda.json needs "items" and "leads" lists.');
+    const seen = new Set();
+    for (const it of ag.items || []) {
+      if (!it || typeof it.id !== 'string' || seen.has(it.id)) fail(`data/agenda.json: missing or repeated id ${it && it.id}`);
+      else seen.add(it.id);
+      if (!['open', 'proposed', 'blocked', 'done'].includes(it && it.status)) fail(`data/agenda.json ${it && it.id}: status must be open, proposed, blocked or done`);
+      if (!it || typeof it.title !== 'string' || !it.title) fail(`data/agenda.json ${it && it.id}: needs a title`);
+    }
+    for (const l of ag.leads || []) if (!l || !/^https:\/\//.test(l.url || '')) fail('data/agenda.json: every lead needs an https url');
+  }
+}
 // 3. data/edits.json must be a valid list of known edit kinds.
 let edits = [];
 try { edits = JSON.parse(readFileSync('data/edits.json', 'utf8')); }

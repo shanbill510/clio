@@ -51,13 +51,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules on sources, citations and i
 
 ## Site helpers
 
-Four helpers do routine work on GitHub. Three of them use Claude. They follow the rules in [CLAUDE.md](CLAUDE.md): they never invent facts, quote the passage behind every verdict, and propose changes for a maintainer to approve. They never merge anything.
+Five helpers do routine work on GitHub. Four of them use Claude. They follow the rules in [CLAUDE.md](CLAUDE.md): they never invent facts, quote the passage behind every verdict, and propose changes for a maintainer to approve. Nothing is merged unless every citation is supported, and only if you turn on auto-merge.
 
 | Helper | When it runs | What it does |
 | --- | --- | --- |
 | **Issue helper** | When a maintainer adds the `helper` label to an issue, or writes `@claude` in a comment | Checks a reported problem or suggested source against the source itself, replies with a verdict, and opens a pull request when the fix is clear |
 | **Citation checker** | On every pull request that changes `index.html` or `data/` | Opens each new or changed source and comments with what supports each change |
-| **Researcher** | Every Wednesday, or whenever you start it from the Actions tab | By default, finds sources online for up to five paragraphs that still say "needs a source" and adds footnotes, citing only where a source supports every claim. Or, if you choose "Research a topic", adds new sourced content about one topic. Either way it opens a pull request |
+| **Researcher** | Mon, Wed, Fri on its own, or from the Actions tab | Monday: takes the top item on the agenda (`data/agenda.json`, gaps found by comparing Clio with other Civil War sites) and adds sourced content. Wednesday: finds sources for paragraphs that still need one. Friday: repairs broken links and follows up on flagged errors. Opens a pull request each time and records what it found for the other helpers |
+| **Steward** | After every citation check on a researcher pull request | Merges it when every citation is supported (only if you set the repository variable `AUTO_MERGE` to `true`), otherwise labels it "ready to merge". If anything is unsupported it has Claude fix or remove it, up to two rounds, then hands it to you |
 | **Link checker** | Every Monday, or on demand | Checks every outside link and keeps one issue listing broken links. No AI and no cost |
 
 **Setup.** The AI helpers need an Anthropic API key, saved as a repository secret named `ANTHROPIC_API_KEY` under **Settings → Secrets and variables → Actions**. They also need the [Claude GitHub App](https://github.com/apps/claude) installed on the repository. Each run is billed to that API key. Each helper has a cap on how much it can do per run, which keeps costs small.
@@ -74,6 +75,7 @@ Four helpers do routine work on GitHub. Three of them use Claude. They follow th
 | `img/portraits/` | Public-domain portraits, credited in `data/edits.json` and [CREDITS.md](CREDITS.md) |
 | `tools/check.mjs` | Checks the code and data. Run with `node tools/check.mjs` |
 | `tools/gaps.mjs` | Lists paragraphs that still need a source |
+| `data/agenda.json` | The helpers' shared to-do list and the leads they find |
 | `tools/fetch-archive.mjs` | Downloads full-resolution scans and typed texts (the Archive workflow runs it) |
 | `data/archive.json`, `data/texts/`, `img/hi/` | Full-resolution scans and typed texts of primary sources |
 | `tests/` | Browser tests for maintainers (Python and Playwright) |

@@ -1,0 +1,130 @@
+# Site helper: the steward. Runs after the citation checker reviews a pull request
+# from the researcher (branches named research/...). It closes the loop:
+#  - every citation Supported and the Check passing:
+#      merges the pull request if you have turned auto-merge on (see below),
+#      otherwise labels it "ready to merge" so you can merge with one click;
+#  - anything not supported: has Claude fix or remove those entries on the same
+#      branch (at most two rounds), which re-runs the citation checker;
+#  - still failing after two rounds: labels it "needs a person".
+#
+# Auto-merge is OFF until you turn it on: Settings → Secrets and variables →
+# Actions → Variables → New repository variable, name AUTO_MERGE, value true.
+# Delete the variable (or set it to false) to turn it off again.
+name: Site helper (steward)
+
+on:
+  workflow_run:
+    workflows: ["Site helper (citation check)"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+  id-token: write
+
+concurrency:
+  group: steward-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  steward:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'research/') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      SINCE: ${{ github.event.workflow_run.run_started_at }}
+    steps:
+      - name: Read the verdict and the Check result
+        id: s
+        run: |
+          pr=$(gh pr list -R "$REPO" --head "$BRANCH" --state open --json number -q '.[0].number')
+          if [ -z "$pr" ]; then echo "No open pull request for $BRANCH."; echo "act=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+          head=$(gh pr view "$pr" -R "$REPO" --json headRefOid -q .headRefOid)
+          if [ "$head" != "$SHA" ]; then echo "Newer commits exist; a later run will decide."; echo "act=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Only trust verdicts written by the helpers themselves, after this review started.
+          verdict=$(gh api "repos/$REPO/issues/$pr/comments" --paginate \
+            -q "[.[] | select((.user.login|test(\"^(claude|github-actions)\\\\[bot\\\\]$\")) and .updated_at >= \"$SINCE\" and (.body|test(\"CLIO-VERDICT:\")))] | last | .body // \"\"" \
+            | grep -o 'CLIO-VERDICT: [a-z]*' | tail -1 | cut -d' ' -f2)
+          rounds=$(gh api "repos/$REPO/pulls/$pr/commits" --paginate -q '[.[] | select(.commit.message|startswith("Steward fix"))] | length')
+          check=""
+          for i in $(seq 1 30); do
+            check=$(gh api "repos/$REPO/commits/$SHA/check-runs" -q '[.check_runs[] | select(.name=="check")] | .[0].conclusion // ""')
+            [ -n "$check" ] && break; sleep 20
+          done
+          echo "PR #$pr verdict=${verdict:-none} check=${check:-none} fix-rounds=$rounds" | tee -a "$GITHUB_STEP_SUMMARY"
+          act=wait
+          if [ "$verdict" = "pass" ] && [ "$check" = "success" ]; then act=pass
+          elif [ "$verdict" = "fail" ] || [ "$check" = "failure" ]; then
+            if [ "$rounds" -lt 2 ]; then act=fix; else act=person; fi
+          fi
+          { echo "pr=$pr"; echo "act=$act"; } >> "$GITHUB_OUTPUT"
+          gh label create "ready to merge" -R "$REPO" --color 2da44e --description "All citations supported" 2>/dev/null || true
+          gh label create "needs a person" -R "$REPO" --color d93f0b --description "Helpers could not resolve this" 2>/dev/null || true
+
+      - name: Merge, or mark ready
+        if: steps.s.outputs.act == 'pass'
+        env:
+          AUTO_MERGE: ${{ vars.AUTO_MERGE }}
+          PR: ${{ steps.s.outputs.pr }}
+        run: |
+          if [ "$AUTO_MERGE" = "true" ]; then
+            gh pr merge "$PR" -R "$REPO" --squash --delete-branch
+            echo "Merged #$PR (auto-merge is on)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh pr edit "$PR" -R "$REPO" --add-label "ready to merge"
+            gh pr comment "$PR" -R "$REPO" --body "Steward: every citation is supported and the Check passed. Ready for you to merge. (To let helpers merge these on their own, add a repository variable AUTO_MERGE = true.)"
+          fi
+
+      - name: Hand to a person
+        if: steps.s.outputs.act == 'person'
+        env:
+          PR: ${{ steps.s.outputs.pr }}
+        run: |
+          gh pr edit "$PR" -R "$REPO" --add-label "needs a person"
+          gh pr comment "$PR" -R "$REPO" --body "Steward: two rounds of fixes did not clear every citation. Please review the checker's notes above."
+
+      - uses: actions/checkout@v5
+        if: steps.s.outputs.act == 'fix'
+        with:
+          ref: ${{ github.event.workflow_run.head_branch }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v5
+        if: steps.s.outputs.act == 'fix'
+        with:
+          node-version: 22
+      - uses: anthropics/claude-code-action@v1
+        if: steps.s.outputs.act == 'fix'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ steps.s.outputs.pr }}
+            BRANCH: ${{ github.event.workflow_run.head_branch }}
+
+            You are Clio's steward. Follow CLAUDE.md exactly. The citation checker or the Check
+            found problems in this pull request. Read them with `gh pr view PR --comments` and run
+            `node tools/check.mjs`.
+            For each item that is not Supported, in data/edits.json either:
+              - fix it: open the source with WebFetch, and correct the sentence, quote or excerpt
+                so it matches the source word for word; or
+              - remove it, together with anything that depends on it (a cite or addition that
+                uses a removed ref, a link to a removed item).
+            Never add new claims. When unsure, remove. If you remove an agenda item's content,
+            set its status in data/agenda.json back to "open" with a one-line "note".
+            Then run `node tools/check.mjs` until it passes, and finish with
+            `git add data/edits.json data/agenda.json`, `git commit -m "Steward fix: <what>"` and
+            `git push origin HEAD:BRANCH` (BRANCH from above). Then post one short comment with
+            `gh pr comment` listing what you fixed and what you removed.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --max-turns 40
+            --allowedTools "Read,Grep,Glob,Edit(data/edits.json),Edit(data/agenda.json),WebFetch,Bash(gh pr view:*),Bash(gh pr comment:*),Bash(node tools/check.mjs),Bash(git add data/edits.json data/agenda.json),Bash(git commit -m :*),Bash(git push origin HEAD:research/:*),Bash(git status),Bash(git diff:*)"

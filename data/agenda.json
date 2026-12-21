@@ -25,7 +25,8 @@
     "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)"
    ],
    "priority": 1,
-   "status": "open"
+   "status": "proposed",
+   "pr_run": 50845484045
   },
   {
    "id": "battle-monitor-virginia",

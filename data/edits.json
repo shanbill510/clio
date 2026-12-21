@@ -491,5 +491,82 @@
   "from": "ed-second-manassas",
   "to": "antietam",
   "label": "came shortly before"
+ },
+ {
+  "_id": "ref-r-ed-neworleans-nps",
+  "kind": "ref",
+  "id": "r-ed-neworleans-nps",
+  "ref": {
+   "t": "web",
+   "title": "Battle Detail: New Orleans",
+   "by": "National Park Service",
+   "site": "National Park Service",
+   "year": "",
+   "url": "https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=la002",
+   "excerpt": "Following the passage of forts Jackson and St. Philip, near the mouth of the Mississippi River, on April 24, 1862, the Union occupation of New Orleans was inevitable. Union Flag-Officer David G. Farragut, with his squadron, continued up the Mississippi River and demanded the surrender of the City of New Orleans the next day. The city surrendered on April 28. On May 1, Maj. Gen. Benjamin Franklin Butler's army began landing at New Orleans and occupying the city. New Orleans, considered an international city and the largest city in the Confederacy, had fallen."
+  }
+ },
+ {
+  "_id": "item-ed-new-orleans",
+  "kind": "item",
+  "node": {
+   "id": "ed-new-orleans",
+   "t": "evt",
+   "n": "Capture of New Orleans",
+   "d": "Apr–May 1862",
+   "s": "A Union victory: Farragut's squadron passed the river forts and the largest city in the Confederacy fell."
+  },
+  "year": 1862.31,
+  "lat": 29.95,
+  "lon": -90.07,
+  "url": "https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=la002",
+  "urlLabel": "New Orleans battle summary at the National Park Service"
+ },
+ {
+  "_id": "add-new-orleans-1",
+  "kind": "addition",
+  "target": "ed-new-orleans",
+  "text": "After Union ships passed Forts Jackson and St. Philip on 24 April 1862, Farragut's squadron went up the Mississippi and demanded the city's surrender the next day.",
+  "refs": [
+   "r-ed-neworleans-nps"
+  ],
+  "quote": "Union Flag-Officer David G. Farragut, with his squadron, continued up the Mississippi River and demanded the surrender of the City of New Orleans the next day."
+ },
+ {
+  "_id": "add-new-orleans-2",
+  "kind": "addition",
+  "target": "ed-new-orleans",
+  "text": "The city surrendered on 28 April.",
+  "refs": [
+   "r-ed-neworleans-nps"
+  ],
+  "quote": "The city surrendered on April 28."
+ },
+ {
+  "_id": "add-new-orleans-3",
+  "kind": "addition",
+  "target": "ed-new-orleans",
+  "text": "On 1 May, General Benjamin F. Butler's army began landing and occupying the city.",
+  "refs": [
+   "r-ed-neworleans-nps"
+  ],
+  "quote": "On May 1, Maj. Gen. Benjamin Franklin Butler's army began landing at New Orleans and occupying the city."
+ },
+ {
+  "_id": "add-new-orleans-4",
+  "kind": "addition",
+  "target": "ed-new-orleans",
+  "text": "New Orleans was the largest city in the Confederacy.",
+  "refs": [
+   "r-ed-neworleans-nps"
+  ],
+  "quote": "the largest city in the Confederacy, had fallen."
+ },
+ {
+  "_id": "link-ed-new-orleans--butler",
+  "kind": "link",
+  "from": "butler",
+  "to": "ed-new-orleans",
+  "label": "led the army that occupied"
  }
 ]

@@ -568,12 +568,5 @@
   "from": "butler",
   "to": "ed-new-orleans",
   "label": "led the army that occupied"
- },
- {
-  "_id": "link-blockade--ed-new-orleans",
-  "kind": "link",
-  "from": "blockade",
-  "to": "ed-new-orleans",
-  "label": "was furthered by the capture of"
  }
 ]

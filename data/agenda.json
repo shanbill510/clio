@@ -25,7 +25,8 @@
     "National Park Service park pages and the Soldiers and Sailors battle summaries (nps.gov/civilwar/search-battles.htm)"
    ],
    "priority": 1,
-   "status": "open"
+   "status": "proposed",
+   "pr_run": 50845484045
   },
   {
    "id": "battle-monitor-virginia",
@@ -488,5 +489,18 @@
    "status": "open"
   }
  ],
- "leads": []
+ "leads": [
+  {
+   "run": 50845484045,
+   "for": "battle-new-orleans",
+   "url": "https://www.battlefields.org/learn/articles/crescent-city-explodes",
+   "note": "ABT article on the fall of New Orleans; gives surrender as 29 April, differing from NPS (28 April)."
+  },
+  {
+   "run": 50845484045,
+   "for": "battle-new-orleans",
+   "url": "https://blogs.loc.gov/maps/2024/04/the-battle-of-forts-jackson-and-st-philip-through-maps/",
+   "note": "LoC maps of Forts Jackson and St. Philip; could support the forts' passage."
+  }
+ ]
 }

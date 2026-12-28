@@ -491,5 +491,75 @@
   "from": "ed-second-manassas",
   "to": "antietam",
   "label": "came shortly before"
+ },
+ {
+  "_id": "ref-r-ed-hampton-roads-abt",
+  "kind": "ref",
+  "id": "r-ed-hampton-roads-abt",
+  "ref": {
+   "t": "web",
+   "title": "Hampton Roads",
+   "by": "American Battlefield Trust",
+   "site": "American Battlefield Trust",
+   "year": "",
+   "url": "https://www.battlefields.org/learn/civil-war/battles/hampton-roads",
+   "excerpt": "The Battle of Hampton Roads was the first engagement of ironclad warships during the Civil War. … The USS Monitor and CSS Virginia battled for hours before reaching a stalemate … Around 2:00 p.m., Virginia strikes the Cumberland with its ram, smashing a huge hole in Cumberland’s wooden hull. … Cumberland goes to the bottom with her colors flying, taking 121 Union sailors down with her. … By March 8, the vessel arrives under tow from New York and seeks to engage the Virginia. … The two ironclads settle down to a close-range slug fest."
+  }
+ },
+ {
+  "_id": "item-ed-hampton-roads",
+  "kind": "item",
+  "node": {
+   "id": "ed-hampton-roads",
+   "t": "evt",
+   "n": "Battle of Hampton Roads (Monitor and Virginia)",
+   "d": "8–9 Mar 1862",
+   "s": "The first engagement of ironclad warships in the Civil War."
+  },
+  "year": 1862.2,
+  "lat": 36.98,
+  "lon": -76.33,
+  "url": "https://www.battlefields.org/learn/civil-war/battles/hampton-roads",
+  "urlLabel": "Hampton Roads at the American Battlefield Trust"
+ },
+ {
+  "_id": "add-hampton-roads-1",
+  "kind": "addition",
+  "target": "ed-hampton-roads",
+  "text": "The Battle of Hampton Roads was the first clash of ironclad warships in the war.",
+  "refs": [
+   "r-ed-hampton-roads-abt"
+  ],
+  "quote": "The Battle of Hampton Roads was the first engagement of ironclad warships during the Civil War."
+ },
+ {
+  "_id": "add-hampton-roads-2",
+  "kind": "addition",
+  "target": "ed-hampton-roads",
+  "text": "The USS Cumberland went down with 121 Union sailors aboard.",
+  "refs": [
+   "r-ed-hampton-roads-abt"
+  ],
+  "quote": "Cumberland goes to the bottom with her colors flying, taking 121 Union sailors down with her."
+ },
+ {
+  "_id": "add-hampton-roads-3",
+  "kind": "addition",
+  "target": "ed-hampton-roads",
+  "text": "The two ironclads fought at close range.",
+  "refs": [
+   "r-ed-hampton-roads-abt"
+  ],
+  "quote": "The two ironclads settle down to a close-range slug fest."
+ },
+ {
+  "_id": "add-hampton-roads-4",
+  "kind": "addition",
+  "target": "ed-hampton-roads",
+  "text": "After hours of fighting, the two ships reached a stalemate.",
+  "refs": [
+   "r-ed-hampton-roads-abt"
+  ],
+  "quote": "The USS Monitor and CSS Virginia battled for hours before reaching a stalemate"
  }
 ]

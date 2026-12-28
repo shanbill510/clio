@@ -38,7 +38,8 @@
     "Naval History and Heritage Command (history.navy.mil)"
    ],
    "priority": 1,
-   "status": "open"
+   "status": "proposed",
+   "pr_run": 52336914850
   },
   {
    "id": "battle-stones-river",

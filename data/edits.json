@@ -536,7 +536,7 @@
   "_id": "add-hampton-roads-2",
   "kind": "addition",
   "target": "ed-hampton-roads",
-  "text": "On 8 March the CSS Virginia sank the USS Cumberland, which went down with 121 Union sailors.",
+  "text": "The USS Cumberland went down with 121 Union sailors aboard.",
   "refs": [
    "r-ed-hampton-roads-abt"
   ],
@@ -546,7 +546,7 @@
   "_id": "add-hampton-roads-3",
   "kind": "addition",
   "target": "ed-hampton-roads",
-  "text": "The next day the USS Monitor and the Virginia fought at close range.",
+  "text": "The two ironclads fought at close range.",
   "refs": [
    "r-ed-hampton-roads-abt"
   ],

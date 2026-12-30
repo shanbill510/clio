@@ -491,5 +491,26 @@
   "from": "ed-second-manassas",
   "to": "antietam",
   "label": "came shortly before"
+ },
+ {
+  "_id": "ref-r-ed-garrison-nps",
+  "kind": "ref",
+  "id": "r-ed-garrison-nps",
+  "ref": {
+   "t": "web",
+   "title": "The Liberator",
+   "by": "National Park Service",
+   "site": "National Park Service",
+   "year": "",
+   "url": "https://www.nps.gov/articles/000/the-liberator.htm",
+   "excerpt": "I will not equivocate-I will not excuse-I will not retreat a single inch-AND I WILL BE HEARD"
+  }
+ },
+ {
+  "_id": "cite-garrison-0b",
+  "kind": "cite",
+  "key": "garrison:0",
+  "ref": "r-ed-garrison-nps",
+  "quote": "I will not equivocate-I will not excuse-I will not retreat a single inch-AND I WILL BE HEARD"
  }
 ]

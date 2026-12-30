@@ -491,5 +491,47 @@
   "from": "ed-second-manassas",
   "to": "antietam",
   "label": "came shortly before"
+ },
+ {
+  "_id": "ref-r-ed-garrison-mhs",
+  "kind": "ref",
+  "id": "r-ed-garrison-mhs",
+  "ref": {
+   "t": "web",
+   "title": "William Lloyd Garrison Papers, 1833-1882",
+   "by": "Massachusetts Historical Society",
+   "site": "Massachusetts Historical Society",
+   "year": "",
+   "url": "https://www.masshist.org/collection-guides/view/fa0278",
+   "excerpt": "He was born on 10 December 1805 in Newburyport, Mass., the fourth child of Abijah and Frances Maria (Lloyd) Garrison. In 1818, he was apprenticed for seven years to Ephraim W. Allen, editor of the Newburyport Herald. Garrison sought employment in Boston as a journeyman printer. accused Newburyport ship-owner Francis Todd of engaging in the domestic slave trade, for which Garrison was sued and found guilty of libel. Unable to pay his fine, he was imprisoned for seven weeks in the Baltimore jail and released only through the intervention of philanthropist Arthur Tappan. During the autumn of 1830, Garrison lectured in eastern cities and eventually founded his famous periodical, the Liberator. The first issue, which came out on 1 January 1831, contained Garrison’s manifesto"
+  }
+ },
+ {
+  "_id": "ref-r-ed-garrison-nps",
+  "kind": "ref",
+  "id": "r-ed-garrison-nps",
+  "ref": {
+   "t": "web",
+   "title": "The Liberator",
+   "by": "National Park Service",
+   "site": "National Park Service",
+   "year": "",
+   "url": "https://www.nps.gov/articles/000/the-liberator.htm",
+   "excerpt": "I will not equivocate-I will not excuse-I will not retreat a single inch-AND I WILL BE HEARD"
+  }
+ },
+ {
+  "_id": "cite-garrison-0a",
+  "kind": "cite",
+  "key": "garrison:0",
+  "ref": "r-ed-garrison-mhs",
+  "quote": "Unable to pay his fine, he was imprisoned for seven weeks in the Baltimore jail"
+ },
+ {
+  "_id": "cite-garrison-0b",
+  "kind": "cite",
+  "key": "garrison:0",
+  "ref": "r-ed-garrison-nps",
+  "quote": "I will not equivocate-I will not excuse-I will not retreat a single inch-AND I WILL BE HEARD"
  }
 ]
